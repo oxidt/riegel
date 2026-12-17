@@ -6,7 +6,7 @@ Email Hauke Jung privately at [hauke.jung@outlook.de](mailto:hauke.jung@outlook.
 
 ## Agent access
 
-[Agent access](README.md#secrets-for-agents) applies to one device. Proxy only allows individually approved actions on one host per entry. Each action returns an issue title or selected JSON fields. A connection test returns only its status. The signed CLI sends only the operation arguments over XPC. The broker checks the target syntax, prompts for approval, then verifies the encrypted local binding before sending a bearer token. Only bind providers trusted to receive the token. Filtering cannot stop a malicious provider from encoding a credential in an allowed field.
+[Agent access](docs/agents.md) applies to one device. Proxy only allows individually approved actions on one host per entry. Each action returns an issue title or selected JSON fields. A connection test returns only its status. The signed CLI sends only the operation arguments over XPC. The broker checks the target syntax, prompts for approval, then verifies the encrypted local binding before sending a bearer token. Only bind providers trusted to receive the token. Filtering cannot stop a malicious provider from encoding a credential in an allowed field.
 
 Both peers require Riegel's team and bundle identifiers and reject the debug entitlement. A local program can invoke the real CLI and trigger a prompt.
 
@@ -18,4 +18,4 @@ With Environment, the approved command receives plaintext values. Output masking
 
 ## Review status
 
-This source preview has no published independent security audit. The [sync protocol](docs/sync-protocol.md) describes the threat model, accepted limits, and tests for pairing, device removal, and recovery. The [security model](README.md#security-model) covers local storage, unlock methods, and browser access.
+This source preview has no published independent security audit. The [sync protocol](docs/sync-protocol.md) describes the threat model, accepted limits, and tests for pairing, device removal, and recovery. The [security model](docs/security-model.md) covers local storage, unlock methods, and browser access.
