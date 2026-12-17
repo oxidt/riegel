@@ -131,7 +131,7 @@ h3{font-size:18px;line-height:1.4;font-weight:600;letter-spacing:-.3px}
 .callout{border:1px solid var(--line);background:var(--soft);padding:14px 18px;margin-block:24px;border-radius:10px}.callout p:last-child{margin:0}
 .tabs{border:1px solid var(--line);border-radius:10px;margin-block:24px;background:#fff}.tab{padding:12px 18px}.tab+.tab{border-top:1px solid var(--line)}
 .tab summary{cursor:pointer;font-weight:600;font-size:14px}.tab p:last-child{margin-bottom:0}
-.code{position:relative}.code pre{border:1px solid var(--line)}
+.code{position:relative}.code pre{border:1px solid var(--line)}.prose .code pre{padding-top:44px}
 .copy{position:absolute;top:8px;right:8px;font:inherit;font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted);cursor:pointer}.copy:hover{color:var(--ink)}
 
 /* Riegel home page sections */
@@ -205,14 +205,14 @@ h3{font-size:18px;line-height:1.4;font-weight:600;letter-spacing:-.3px}
 
 .features.four{grid-template-columns:repeat(4,1fr)}
 .features.four .eyebrow{margin-bottom:10px}
-#setup .code pre{margin:0;padding:22px;border-radius:12px;background:#fff;font-family:var(--mono);font-size:13px;line-height:1.75;overflow-x:auto}
+#setup .code pre{margin:0;padding:44px 22px 22px;border-radius:12px;background:#fff;font-family:var(--mono);font-size:13px;line-height:1.75;overflow-x:auto}
 
 @media(max-width:1000px){.wrap{width:calc(100% - 48px)}.header{padding-inline:24px}.header nav{gap:20px}.docs-layout{grid-template-columns:170px minmax(0,1fr);gap:36px}.toc{display:none}.features,.features.four{grid-template-columns:1fr 1fr}.window-body{grid-template-columns:170px minmax(0,1fr)}.two-col,.vaults,.shots{grid-template-columns:minmax(0,1fr)}.shot-phone{max-width:280px}}
 @media(max-width:700px){.wrap{width:calc(100% - 32px)}.header{padding:10px 0 0;height:auto;gap:0;flex-wrap:wrap}.header-cta{padding:5px 12px}.header nav{order:3;flex-basis:100%;justify-content:space-between;font-size:13px;gap:6px;flex-wrap:wrap}.header nav a{padding-block:10px}
 html{scroll-padding-top:104px}.brand{font-size:16px}.brand img{width:24px;height:24px}
 .hero{padding-block:36px 24px}.pill{font-size:12px;margin-bottom:20px}.hero-copy h1{font-size:clamp(30px,9vw,48px);margin-bottom:14px}.lede{font-size:16px}.hero .actions{margin-top:22px;gap:10px}.hero .button{padding:10px 14px;font-size:14px}.showcase{margin-top:28px}
 .switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;margin-bottom:16px}.switch button,.switch.small button{padding:9px 3px;font-size:13px}
-.command,.sheet,.phone-body{overflow-wrap:anywhere}.code pre{padding-top:46px}#setup .code pre{padding-top:44px}.shot-phone{margin-inline:auto}.legal{overflow-wrap:anywhere}
+.command,.sheet,.phone-body{overflow-wrap:anywhere}.code pre{white-space:pre-wrap;overflow-wrap:anywhere}.shot-phone{margin-inline:auto}.legal{overflow-wrap:anywhere}
 .window-body{grid-template-columns:1fr;height:auto;max-height:440px}.window-side{display:none}.window-main{padding:20px}.url{font-size:11px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .section,.band{padding-block:64px}.section-heading.split{flex-direction:column;align-items:start}.features,.features.four{grid-template-columns:1fr}
 .terminal-body{padding:18px}.vault{padding:22px}.card{padding:22px}
