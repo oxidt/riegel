@@ -43,10 +43,9 @@ async fn feeds_use_the_configured_origin_and_hide_unpublished_posts() {
     assert!(sitemap.contains("<loc>https://example.test/docs/getting-started</loc>"));
     assert!(sitemap.contains("<loc>https://example.test/docs/relay</loc>"));
     assert!(!sitemap.contains("/pricing"));
-    assert!(
-        !sitemap.contains("/legal/"),
-        "the source preview has no legal pages"
-    );
+    for path in ["/legal-notice", "/privacy-policy"] {
+        assert!(sitemap.contains(&format!("<loc>https://example.test{path}</loc>")));
+    }
 
     let (_, _, robots) = get("/robots.txt").await;
     assert!(robots.contains("Sitemap: https://example.test/sitemap.xml"));

@@ -81,8 +81,9 @@ async fn sitemap(cx: &Cx) -> Result<Response> {
     let mut map = String::from(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">",
     );
-    for path in ["/".to_owned(), "/blog".into()]
+    for path in ["/", "/blog", "/legal-notice", "/privacy-policy"]
         .into_iter()
+        .map(str::to_owned)
         .chain(content.docs.iter().map(|a| format!("/docs/{}", a.slug)))
         .chain(content.posts.iter().map(|a| format!("/blog/{}", a.slug)))
     {

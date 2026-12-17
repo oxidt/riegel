@@ -1,21 +1,28 @@
 ---
 title: "Getting started"
-description: "Build and sign Riegel on macOS, initialize your local vault, enable Touch ID or YubiKey unlock, and add your first entry."
+description: "Build a temporary vault on a Mac, add a sample login and remove the demo when you finish."
 ---
-
-Riegel is a local-first password manager and ops vault written in Rust. Everything starts with an encrypted vault file on your device — no account, no cloud server, and no subscription required.
-
-## Mac downloads
-
-Check [GitHub Releases](https://github.com/oxidt/riegel/releases) for signed Apple silicon builds for macOS 14 or later. If the release list is empty, the first public build is still pending.
-
-Open the DMG, drag Riegel to Applications and launch it from there. Create a vault or restore a backup. For Chrome, Brave or Edge, open your browser once, then choose **Riegel → Connect Browsers…** in the Mac menu bar.
-
-Release builds ask whether to check for updates automatically. Choose **Riegel → Check for Updates…** to check manually. Local development previews omit the updater.
 
 ## Try a temporary vault
 
-Follow the [unsigned Mac quickstart](https://github.com/oxidt/riegel#try-it-on-a-mac) to create a throwaway vault and list your first login. For Touch ID and AutoFill, build the signed app below.
+Riegel is a source preview. For this demo you need stable Rust, the Xcode command line tools and Bash or Zsh. You can try it without an Apple developer account.
+
+```sh
+git clone https://github.com/oxidt/riegel.git
+cd riegel
+source scripts/dev-env.sh
+riegel-dev init
+riegel-dev add Example --url https://example.com -u demo --generate
+riegel-dev list
+```
+
+The first run compiles Riegel. Choose a throwaway master password and enter it again when prompted. The list should show `Example`, `demo` and `https://example.com`.
+
+Run `riegel-dev` to open the desktop app. Quit the app, then run `riegel-dev-off` in the same shell to delete the temporary vault and restore your settings.
+
+## Mac downloads
+
+The first signed Mac release is pending. Future Apple silicon builds for macOS 14 or later will appear on [GitHub Releases](https://github.com/oxidt/riegel/releases).
 
 ## Build and sign on macOS
 

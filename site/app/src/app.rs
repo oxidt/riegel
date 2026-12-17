@@ -1,5 +1,7 @@
 mod blog;
 mod docs;
+mod legal_notice;
+mod privacy_policy;
 
 use chrono::NaiveDate;
 use topcoat::{
@@ -344,6 +346,8 @@ pub async fn shell(
                         <a href=(&site.repo_href)>"GitHub ↗"</a>
                         <a href=(&site.enveil_href)>"Enveil →"</a>
                         <a href="/rss.xml">"RSS ↗"</a>
+                        <a href="/legal-notice">"Impressum"</a>
+                        <a href="/privacy-policy">"Privacy"</a>
                     </nav>
                 </footer>
             </body>
@@ -429,12 +433,12 @@ pub async fn page(cx: &Cx) -> Result<impl View> {
     let posts = &content(cx).posts;
     // Tabs switch in the browser without a round-trip.
     let workflow = signal(cx, || 0usize);
-    let shot = signal(cx, || 0usize);
+    let shot = signal(cx, || 1usize);
     let shot_assets = [SHOT_LIST, SHOT_DETAIL, SHOT_HISTORY, SHOT_DEVICES];
     Ok(view! {
         shell(
             meta: Meta::new(
-                "Local password & ops vault for macOS, iOS and agents",
+                "Local password manager for Mac and iPhone",
                 &site.description,
                 "/",
             ),
@@ -457,8 +461,10 @@ pub async fn page(cx: &Cx) -> Result<impl View> {
                             (&site.cta_label)
                             <span>"→"</span>
                         </a>
-                        <a class="button ghost" href="#split">"Why Riegel + Enveil"</a>
-                        <a class="text-link" href="#security">"Threat model →"</a>
+                        <a class="button ghost" href="/docs/agents">"Agent setup"</a>
+                        <a class="text-link" href="/docs/security">
+                            "Security model →"
+                        </a>
                     </div>
                 </div>
                 <div class="wrap showcase">
@@ -507,7 +513,7 @@ pub async fn page(cx: &Cx) -> Result<impl View> {
                 <div class="section-heading split">
                     <div>
                         <p class="eyebrow">"MAC · IPHONE · BROWSER · CLI"</p>
-                        <h2>"One encrypted vault, native everywhere you sign in."</h2>
+                        <h2>"Inside the Mac and iPhone apps."</h2>
                     </div>
                     <div
                         class="switch small"
@@ -558,9 +564,9 @@ pub async fn page(cx: &Cx) -> Result<impl View> {
             <section class="section wrap" id="features">
                 <div class="section-heading">
                     <p class="eyebrow">"ADVANTAGES"</p>
-                    <h2>"Built like a security tool, not a SaaS subscription."</h2>
+                    <h2>"What stays in your vault?"</h2>
                     <p class="lede">
-                        "Every design choice favors small attack surfaces, explicit consent and offline recoverability."
+                        "Use Riegel offline, or sync your devices through your own S3 bucket."
                     </p>
                 </div>
                 <div class="features">
@@ -855,7 +861,7 @@ pub async fn page(cx: &Cx) -> Result<impl View> {
                         <p class="eyebrow">"QUICKSTART (MACOS)"</p>
                         <h2>"Try a throwaway vault."</h2>
                         <p class="lede">
-                            "From the repo root on a Mac with Rust and the Xcode command line tools, create a temporary vault and list your first login. Use the signed setup when you want Touch ID or Mac AutoFill."
+                            "Use Bash or Zsh with Rust and the Xcode command line tools. Choose a throwaway password. Run riegel-dev-off when you finish to delete the demo vault."
                         </p>
                         <div class="actions left">
                             <a
@@ -865,18 +871,15 @@ pub async fn page(cx: &Cx) -> Result<impl View> {
                                 "Getting started"
                                 <span>"→"</span>
                             </a>
-                            <a
-                                class="button ghost"
-                                href="https://github.com/oxidt/riegel/releases"
-                            >
-                                "Mac releases ↗"
+                            <a class="button ghost" href=(&site.repo_href)>
+                                "View source ↗"
                             </a>
                         </div>
                     </div>
                     <div class="code">
                         <button class="copy" type="button">"Copy"</button>
                         <pre>
-                            "source scripts/dev-env.sh\nriegel-dev init\nriegel-dev add Example --url https://example.com -u demo --generate\nriegel-dev list\nriegel-dev-off"
+                            "git clone https://github.com/oxidt/riegel.git\ncd riegel\nsource scripts/dev-env.sh\nriegel-dev init\nriegel-dev add Example --url https://example.com -u demo --generate\nriegel-dev list"
                         </pre>
                     </div>
                 </div>
@@ -905,7 +908,9 @@ pub async fn page(cx: &Cx) -> Result<impl View> {
             <section class="cta dotted">
                 <div class="wrap">
                     <h2>"Keep your keys in your hands."</h2>
-                    <p class="lede">"Open source, local-first, and yours to audit."</p>
+                    <p class="lede">
+                        "This source preview has no published independent security audit. Try it with a disposable vault."
+                    </p>
                     <div class="actions">
                         <a
                             class="button"

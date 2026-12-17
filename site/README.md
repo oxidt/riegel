@@ -28,8 +28,8 @@ just build        # release binary + hashed asset bundle
 Build and run with the included `Dockerfile` from `site/`:
 
 ```sh
-docker build -f app/Dockerfile -t riegel-site .
-docker run --rm -p 8082:8082 -e SITE_URL=https://riegel.example.com riegel-site
+docker build -t riegel-site .
+docker run --rm -p 8082:8082 -e SITE_URL -e SITE_OPERATOR_ADDRESS riegel-site
 ```
 
-The source preview omits legal pages. Before deploying a public website, add the actual operator and hosting details.
+Set `SITE_URL` to the canonical HTTPS origin and `SITE_OPERATOR_ADDRESS` to the public postal address at runtime. Without the address, the legal notice links to OXIDT’s published contact page. Review the operator, hosting and data processing details before deploying another instance.

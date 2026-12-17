@@ -1,9 +1,10 @@
-# Build from the product root: docker build -f app/Dockerfile -t riegel-site .
+# Build from site/: docker build -t riegel-site .
 FROM rust:1.99.0-bookworm AS build
+ENV CARGO_BUILD_JOBS=3
 RUN cargo install topcoat-cli --version 0.12.1 --locked
 WORKDIR /source
 COPY . .
-RUN cargo build --release -p riegel-site \
+RUN cargo build --locked --release -p riegel-site \
     && topcoat asset bundle --release --package riegel-site
 
 FROM debian:bookworm-slim

@@ -1,13 +1,13 @@
 # Public branding. Content, configuration and assets are embedded at compile time.
 name = "Riegel"
-description = "Local-first, zero-knowledge password manager and ops vault in Rust. Touch ID, Face ID & YubiKey unlock, native AutoFill & passkeys, E2EE S3 sync, and approved secrets for coding agents."
+description = "Riegel stores passwords, passkeys and one-time codes on your devices. Sync through your own S3 bucket and approve individual API reads for coding agents."
 # Override SITE_URL in production; this origin is used in canonical URLs and feeds.
 url = "http://localhost:8082"
-tagline = "Local-first · Zero-knowledge · Rust · macOS · iOS · Chromium"
-hero_title = "Your logins stay on your devices."
+tagline = "Open source · Mac and iPhone · Source preview"
+hero_title = "Your vault stays local."
 hero_subtitle = "Your agents ask first."
-hero_description = "Riegel is a local password manager and ops vault built in Rust. Unlock with Touch ID, Face ID or a YubiKey. Sync end-to-end encrypted through your own S3 bucket. Approve a specific API read and give your coding agent the result while Riegel keeps the token."
-cta_label = "Get started"
+hero_description = "Keep passwords, passkeys and one-time codes on your devices. Approve a GitHub or Cloudflare request and give your coding agent the result without sharing the token."
+cta_label = "Try it on a Mac"
 cta_href = "/docs/getting-started"
 repo_href = "https://github.com/oxidt/riegel"
 enveil_href = "/docs/enveil"
