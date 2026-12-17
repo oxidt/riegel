@@ -1,0 +1,13 @@
+[package]
+name = "riegel-site-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+serde = { workspace = true }
+anyhow = "1"
+toml = "0.8"
+url = "2.5"

@@ -1,0 +1,79 @@
+---
+title: "CLI reference"
+description: "Every riegel subcommand for vaults, entries, passkeys, history, biometrics, YubiKeys, sync, and agent runs."
+---
+
+Running `riegel` with no arguments opens the desktop app. Passing a subcommand runs the CLI against the active vault.
+
+## Vault setup and entries
+
+| Command | Purpose |
+| --- | --- |
+| `riegel init` | Create a new encrypted local vault. |
+| `riegel add NAME [--url URL] [-u USER] [--exact] [--generate] [--otp]` | Add an entry. `--exact` matches only that exact host (no subdomains); `--generate` creates a strong password. |
+| `riegel list` | List entries in the active vault (marks entries holding a passkey). |
+| `riegel show ENTRY [--reveal]` | Show an entry by name or id. Passwords stay hidden unless `--reveal` is passed. |
+| `riegel get ENTRY [--field password\|username\|otp] [--copy]` | Print one field, or copy it to the clipboard (cleared after 30 seconds). |
+| `riegel set-otp ENTRY` | Set or clear an entry's TOTP secret (`otpauth://` URI or base32 key). |
+| `riegel match-mode ENTRY domain\|exact` | Change whether a URL matches subdomains or only the exact host. |
+| `riegel rm ENTRY` | Soft-delete an entry (restorable for 90 days with `riegel undelete`). |
+| `riegel passkey rm ENTRY` | Remove an entry's passkey after confirmation (kept in history). |
+
+## History and recovery
+
+| Command | Purpose |
+| --- | --- |
+| `riegel history ENTRY [--reveal]` | Show field-level changes newest first, with timestamps and device names. |
+| `riegel restore ENTRY --to N` | Restore an entry's fields to change `N` from `riegel history`. |
+| `riegel deleted` | List deleted entries and how many days remain before purge. |
+| `riegel undelete ENTRY` | Restore a deleted entry before its 90-day window expires. |
+
+## Multiple vaults
+
+| Command | Purpose |
+| --- | --- |
+| `riegel vault list` | List all configured vaults (`*` marks the active one). |
+| `riegel vault add NAME [--path FILE]` | Create a new vault or register an existing vault file. |
+| `riegel vault use NAME` | Switch the active vault for the CLI and browser host. |
+| `riegel vault remove NAME` | Forget a vault from the registry without deleting its file. |
+
+## Unlock, keys, and browser host
+
+| Command | Purpose |
+| --- | --- |
+| `riegel biometric enable [--allow-password]` | Store the vault's local key behind Touch ID (macOS) or Windows Hello. |
+| `riegel yubikey add NAME` | Register a YubiKey touch fallback for the active vault (macOS). |
+| `riegel rotate-key` | Replace the local vault key (re-enable biometrics afterwards). |
+| `riegel install-host` | Register the native messaging host for installed Chromium browsers. |
+
+## Agent access
+
+```sh
+riegel capabilities [--json]
+riegel request cloudflare verify
+riegel request cloudflare zones list
+riegel request github repo get OWNER/REPO
+riegel request github issue get OWNER/REPO NUMBER
+riegel request HOST GET /exact/path
+riegel session --for 15m cloudflare zones list
+riegel run [--for 10m] --env NAME=ENTRY[:FIELD] [--env ...] -- COMMAND [ARGS...]
+```
+
+With **Proxy only**, `capabilities` lists approved command templates and `request` reads selected results once. Use `session --for 15m` or `session --for 1h` with the same arguments as `request` to repeat one exact read. With **Environment**, `run` passes the approved fields to the command. See [Secrets for agents](/docs/agents) for setup, limits and exit codes.
+
+## S3 sync
+
+| Command | Purpose |
+| --- | --- |
+| `riegel sync init --endpoint URL --region REGION --bucket NAME [--prefix P] --access-key-id ID` | Initialize E2EE sync on the first device (prompts for the secret key). |
+| `riegel sync` | Sync the active vault now. |
+| `riegel sync status` | Show sync settings (never the secret key) and this device's info. |
+| `riegel sync pair [--qr]` | Generate a 10-minute one-time pairing code (or terminal QR code). |
+| `riegel sync join` | Join a synced vault using a pairing code from an existing device. |
+| `riegel sync devices [--all]` | List devices in the vault (`--all` includes removed devices). |
+| `riegel sync remove-device DEVICE [--with-added]` | Remove a device and rotate the shared sync key in one write. |
+| `riegel sync rotate` | Rotate the shared sync key for all active devices. |
+| `riegel sync recovery-kit` | Print an emergency recovery string and QR code. |
+| `riegel sync recover` | Recover a synced vault on a new device from a recovery kit. |
+| `riegel sync repair` | Replace a damaged, rolled-back, or missing remote object after typed confirmation. |
+| `riegel sync off` | Turn sync off on this device and forget its local sync keys. |

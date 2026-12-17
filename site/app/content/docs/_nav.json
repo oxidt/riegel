@@ -1,0 +1,39 @@
+{
+  "groups": [
+    {
+      "group": "Start",
+      "pages": [
+        "getting-started",
+        "cli",
+        "agents"
+      ]
+    },
+    {
+      "group": "Apps",
+      "pages": [
+        "mac-and-browser",
+        "iphone"
+      ]
+    },
+    {
+      "group": "Sync & recovery",
+      "pages": [
+        "sync",
+        "history"
+      ]
+    },
+    {
+      "group": "Security",
+      "pages": [
+        "security",
+        "enveil"
+      ]
+    },
+    {
+      "group": "Coming soon",
+      "pages": [
+        "relay"
+      ]
+    }
+  ]
+}

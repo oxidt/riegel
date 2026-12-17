@@ -1,0 +1,38 @@
+[package]
+name = "riegel-core"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+
+[dependencies]
+# Not used directly: enables key-schedule zeroization in oxidt-crypto's AES-GCM.
+aes-gcm = { version = "0.10", features = ["zeroize"] }
+argon2 = { version = "0.5", features = ["zeroize"] }
+base64 = "0.22"
+csv = "1.4"
+crypto = { git = "https://github.com/oxidt/oxidt-kit.git", tag = "oxidt-crypto-v0.1.1", version = "0.1.1", package = "oxidt-crypto" }
+hkdf = "0.13"
+hmac = "0.13"
+hpke = { version = "0.15.1", default-features = false, features = ["alloc", "getrandom", "aes", "nistp", "mlkem"] }
+p256 = { version = "0.14.0", default-features = false, features = ["alloc", "ecdsa", "pkcs8", "getrandom"] }
+psl = "2"
+# ML-DSA passkeys (RFC 9964): AWS-LC's mldsa-native backend (CBMC and HOL Light proofs).
+aws-lc-rs = { version = "1.19", default-features = false, features = ["aws-lc-sys", "alloc"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.11"
+subtle = "2.6"
+tempfile = "3.27.0"
+thiserror = "2.0.21"
+totp-rs = { version = "6.0.0", features = ["otpauth", "zeroize"] }
+url = "2.5.8"
+uuid = { version = "1.29.0", features = ["v4", "serde"] }
+zeroize = { version = "1.9.1", features = ["derive"] }
+
+[features]
+# Test helpers for other crates of this workspace (format 3 objects).
+test-support = []
+
+[dev-dependencies]
+hex = "0.4"
+rand_core = "0.10"

@@ -1,0 +1,93 @@
+---
+title: "Getting started"
+description: "Build and sign Riegel on macOS, initialize your local vault, enable Touch ID or YubiKey unlock, and add your first entry."
+---
+
+Riegel is a local-first password manager and ops vault written in Rust. Everything starts with an encrypted vault file on your device — no account, no cloud server, and no subscription required.
+
+## Mac downloads
+
+Check [GitHub Releases](https://github.com/oxidt/riegel/releases) for signed Apple silicon builds for macOS 14 or later. If the release list is empty, the first public build is still pending.
+
+Open the DMG, drag Riegel to Applications and launch it from there. Create a vault or restore a backup. For Chrome, Brave or Edge, open your browser once, then choose **Riegel → Connect Browsers…** in the Mac menu bar.
+
+Release builds ask whether to check for updates automatically. Choose **Riegel → Check for Updates…** to check manually. Local development previews omit the updater.
+
+## Try a temporary vault
+
+Follow the [unsigned Mac quickstart](https://github.com/oxidt/riegel#try-it-on-a-mac) to create a throwaway vault and list your first login. For Touch ID and AutoFill, build the signed app below.
+
+## Build and sign on macOS
+
+Touch ID, Mac AutoFill, and the signed browser host require a signed macOS app bundle (`dist/Riegel.app`). Place your Mac Team Provisioning Profile at `macos/embedded.provisionprofile` (gitignored) and run the bundle script from the repository root:
+
+```sh
+cp /path/to/Mac_Team_Provisioning_Profile.provisionprofile macos/embedded.provisionprofile
+macos/bundle.sh
+```
+
+`macos/bundle.sh` compiles the Rust workspace, builds the Mac AutoFill extension when Xcode signing is available, and signs `dist/Riegel.app`. Set `APP=/custom/path/Riegel.app` to write the bundle somewhere else.
+
+Add an alias so `riegel` invokes the signed binary inside the app bundle:
+
+```sh
+alias riegel="$PWD/dist/Riegel.app/Contents/MacOS/riegel"
+```
+
+<Note>
+Unsigned debug builds cannot access macOS Data Protection Keychain items (`biometryCurrentSet`). Always run `riegel` from the signed bundle when using Touch ID or browser autofill.
+</Note>
+
+## Create your vault
+
+Initialize a local vault and choose a master password:
+
+```sh
+riegel init
+```
+
+Add your first login entry and optionally enable Touch ID and a YubiKey fallback:
+
+```sh
+riegel add GitHub --url https://github.com -u me
+riegel biometric enable
+riegel yubikey add blue
+```
+
+To allow the Mac login password as a fallback when no Touch ID sensor is usable (for example, with the laptop lid closed), pass `--allow-password` to `riegel biometric enable`. Riegel prints a warning because anyone who knows the Mac login password can then open the vault on that Mac.
+
+## Open the desktop app and browser extension
+
+Launch the desktop vault manager:
+
+```sh
+open dist/Riegel.app
+```
+
+Register the native messaging host for installed Chromium browsers (Chrome, Brave, Edge) and build the MV3 extension:
+
+```sh
+riegel install-host
+(cd extension && bun install && bun run build)
+```
+
+Then open `chrome://extensions`, turn on **Developer mode**, and load `extension/dist` unpacked.
+
+## Windows (CLI)
+
+On Windows, build the release binary directly:
+
+```sh
+cargo build --release -p riegel
+target\release\riegel.exe init
+target\release\riegel.exe biometric enable
+target\release\riegel.exe install-host
+```
+
+Windows Hello unlock remains untested on hardware. Browser integration requires macOS even if you register the native host on Windows.
+
+## Next steps
+
+- Read the [CLI reference](/docs/cli) for all vault, history, and sync commands.
+- [Approve an API read](/docs/agents) without giving the token to a coding agent.
+- Turn on [end-to-end encrypted S3 sync](/docs/sync) and connect your [iPhone](/docs/iphone).

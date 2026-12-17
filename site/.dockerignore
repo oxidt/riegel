@@ -1,0 +1,8 @@
+target
+dist
+.git
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules
+artifacts

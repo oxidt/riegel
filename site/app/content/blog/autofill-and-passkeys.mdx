@@ -1,0 +1,28 @@
+---
+title: "Native Mac & iPhone AutoFill, menu bar, and passkeys"
+description: "ES256 passkeys across core, Chromium, Mac AutoFill, and iPhone AutoFill, plus the macOS menu bar icon."
+date: "2026-11-20"
+author: "riegel"
+tags: ["Changelog", "Passkeys", "AutoFill"]
+---
+
+Riegel now fills both passwords and ES256 passkeys natively across macOS, iOS, and Chromium browsers.
+
+## Passkeys in core and Chromium
+
+- **Field-level passkeys:** Entries can hold an ES256 passkey in a new `passkey` field that syncs, merges, and tracks history like any other field (older format 4 builds preserve it untouched). Private keys are never displayed in history or `--reveal`.
+- **Chromium extension:** Sign in with stored passkeys and save new ones inside Riegel's isolated in-page frame, with per-request Touch ID verification and origin/rp-id validation in the native host. Picking **Use the browser instead** hands any request back to Chrome's native dialog.
+- **CLI & desktop support:** `riegel list` and `riegel show` mark passkey entries; `riegel passkey rm` and **⋯ → Remove passkey…** remove them cleanly.
+
+## Mac AutoFill and menu bar
+
+- **Mac AutoFill extension:** `macos/bundle.sh` now embeds a sandboxed AutoFill Credential Provider in `Riegel.app/Contents/PlugIns` for Safari and Mac apps. It serves vaults with Touch ID turned on (Touch ID only, never master password) for passwords and passkeys.
+- **Menu bar icon:** While the Mac app is running, Riegel sits in the menu bar (**Open Riegel**, **Lock**, **Quit Riegel**). Closing the window keeps it there while keeping the 5-minute idle auto-lock active.
+
+## iPhone AutoFill
+
+- **Passwords and passkeys on iOS:** Native iOS AutoFill extension backed by the App Group (`group.com.oxidt.riegel`) and Face ID-only unlock, with site suggestions, full search, and immediate sync after saving a new passkey.
+- **Guided setup:** Connecting a vault now walks through Face ID and AutoFill setup (system prompt on iOS 18, Settings on iOS 17).
+- **Performance:** Passkey listing skips decoding private keys (cutting 4,000-passkey listing from ~800 ms to ~2 ms) and lowers peak unlock memory.
+
+Read more in [Mac app & browser](/docs/mac-and-browser) and [iPhone app](/docs/iphone).

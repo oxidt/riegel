@@ -1,0 +1,146 @@
+---
+title: "Secrets for agents"
+description: "Approve a read-only API call, choose which JSON fields reach the agent, or give a trusted command the secret itself."
+---
+
+For an API read, start with **Proxy only**. The signed Mac broker sends the token to the provider and returns only the fields you allow. Use **Environment** only when a trusted command needs the value itself.
+
+Open the entry in the Mac app and choose **Agent access on this device**. The default, **Off**, excludes this entry from agent access. The setting stays in the encrypted local vault. Sync and offline backups exclude it.
+
+## Proxy only
+
+Use the CLI inside the signed Mac app. The broker needs the active vault under
+`~/Library/Application Support/riegel/`. Clear `RIEGEL_VAULT` and `RIEGEL_CONFIG_DIR` before making a request.
+
+1. Save a scoped token in **Password** without the `Bearer` prefix.
+2. Select **Proxy only**, choose a provider and allow the actions you need. Each entry can have several actions on one host. Only choose a host you trust with the token.
+3. Choose **Test connection** on an action. Check the target and vault before approving. The test contacts the provider and reports only whether the action succeeded. For GitHub issue titles, supply an existing issue number.
+4. Give the agent the command shown in the app. Each `riegel request` needs its own approval, even after a successful test.
+
+Use **Remove** to revoke one action while keeping raw reads blocked. After changing the token, allow the actions again.
+
+### Cloudflare
+
+Choose **Allow token verification** for a Cloudflare user token. To list the first page of zone names, grant Zone Read on the required zones and separately choose **Allow listing zone names**. A successful verification alone does not grant zone access. Both actions use `api.cloudflare.com`.
+
+```sh
+riegel request cloudflare verify
+riegel request cloudflare zones list
+```
+
+### GitHub
+
+Use a fine-grained token limited to one repository. Enter `owner/repo`. Choose **Allow repository details** for the name, private flag and default branch. Choose **Allow issue titles** for the title of a single issue. The latter requires [Issues read permission](https://docs.github.com/en/rest/issues/issues#get-an-issue). Both actions use `api.github.com`.
+
+```sh
+riegel request github repo get acme/shop
+riegel request github issue get acme/shop 42
+```
+
+### Discover available actions
+
+```sh
+riegel capabilities
+riegel capabilities --json
+```
+
+Approve discovery to list command templates for the active vault. The JSON form returns an array. Discovery makes no provider requests and omits entry names, repository names, custom targets, fields and credentials. Supply any missing target separately.
+
+### Repeat one approved read
+
+```sh
+riegel session --for 15m github issue get acme/shop 42
+```
+
+The first result appears after approval. Keep the process open and send `run` followed by a newline for each fresh result. Close stdin (Ctrl-D in a terminal) to finish. Keep the process streams private. Anyone who controls them can repeat the read and see its results.
+
+Use `15m` or `1h` as the maximum lifetime. Five idle minutes, a failed read, **Lock Riegel**, a disconnect or a detected change to the active vault or its file ends access early. A different process, action, path, repository or issue number needs a new approval.
+
+### Custom GET
+
+Enter a lowercase public hostname, an exact path and up to eight scalar JSON fields. Use dots for nested keys and `[]` once per field for a list. Choose **Bind endpoint** for each path. For example, the Cloudflare zone preset uses `success, result[].name` and also accepts this command.
+
+```sh
+riegel request api.cloudflare.com GET /client/v4/zones
+```
+
+An example result is `{"success":true,"result[].name":["example.com"]}`. Missing fields, whole objects and unselected arrays fail closed. Results are limited to one response page, a 1 MiB body and less than 64 KiB of output. Requests use HTTPS on port 443. Redirects, query strings, wildcards and caller headers are rejected.
+
+### What the broker protects
+
+Proxy commands use the signed app's sandboxed XPC service. Each process checks the other's
+signature. The CLI has no fallback that decrypts the token. The broker checks the encrypted
+binding after approval, so an unmatched request can still trigger a prompt. Treat returned
+data as untrusted. A malicious API can encode credentials in an allowed field.
+Exit codes are 1 for request or response errors, 125 for refusal and 126 for failed or cancelled approval.
+
+On this Mac, **Proxy only** blocks `run`, `get`, CLI reveals and password fills in the browser
+and AutoFill. Deleting the entry removes the binding. Bind it again after restoring.
+**Off** and **Environment** allow ordinary credential reads again. The desktop app can still
+manage the token. Older clients and other devices do not enforce this Mac's settings.
+Anyone who can run the signed CLI can request an approval. Review each prompt carefully.
+The service still runs under your account. Protect your master password and backups.
+
+## Environment
+
+For example, store a read-only token scoped to the repository in `shop-issues-read`. With each approval, `riegel run` gives the requested fields directly to the command.
+
+```sh
+riegel run --for 10m --env GH_TOKEN=shop-issues-read -- gh api repos/acme/shop/issues/42 --jq .title
+```
+
+Before anything is decrypted, macOS shows an approval sheet with the exact details:
+
+```text
+Riegel is trying to give "shop-issues-read" password as GH_TOKEN from the vault "Personal"
+to "/opt/homebrew/bin/gh api repos/acme/shop/issues/42 --jq .title" in "/Users/me/workspace/shop".
+Command time limit: 10 minutes.
+```
+
+## Approval order
+
+Agent commands check approval methods in this order. The vault master password cannot approve an agent command.
+
+1. **Touch ID** (`riegel biometric enable`): opens the system Touch ID sheet. If the item was created with `--allow-password` and no sensor is usable (such as a closed laptop lid), macOS asks for the Mac login password.
+2. **Registered YubiKey** (`riegel yubikey add`): if there is no Touch ID item or no usable sensor, and a registered YubiKey is plugged in, Riegel opens a frontmost window displaying the same approval sentence with `Touch your YubiKey to approve.` and Cancel/Escape.
+3. **Refusal (exit 125)**: if neither is available, Riegel refuses and explains what is missing.
+
+Cancelling at any step or failing a biometric/password check ends the command immediately with exit code **126** — it never silently downgrades to the next method.
+
+## Command approval for `riegel run`
+
+- **Exact entry name:** `ENTRY` must match an entry's exact name (case-sensitive, no partial matches, never an entry id) and resolve to exactly one entry. `FIELD` defaults to `password` and may be `password`, `username`, or `otp`.
+- **Resolved executable:** `riegel run` resolves the program in `PATH` before the approval sheet appears, displays that full path, and executes that exact file as `argv[0]`. Arguments are shown shell-quoted and the working directory as its full path.
+- **Strict display allowlist:** Anything that cannot be shown unambiguously is refused before the prompt opens: commands, folders, and vault paths must be plain ASCII; entry and vault names must contain only letters, digits (no right-to-left scripts), and ASCII punctuation; double quotes are forbidden everywhere. Commands over 200 characters (put them in a script) and sheets over 400 characters are refused.
+- **Read-only:** `riegel run` never writes to the vault or triggers a sync.
+
+## Time limits and process groups
+
+`--for` accepts durations like `30s`, `10m` (default), or `1h`. The child command runs in its own process group:
+
+- When `--for` expires, or when the command exits, every process in the group receives `SIGTERM`, followed by `SIGKILL` 5 seconds later.
+- `SIGINT`, `SIGTERM`, `SIGHUP`, and `SIGQUIT` sent to `riegel run` are forwarded to the child's process group.
+
+## Exit codes for `riegel run`
+
+| Code | Meaning |
+| --- | --- |
+| Command's exit code | The command ran and exited within the time limit. |
+| `122` | The command succeeded but forwarding its output failed or timed out. Check the result before retrying. |
+| `123` | `riegel run` lost track of the command, which may still be running. |
+| `124` | Time limit expired (`--for`). |
+| `125` | Refused — nothing was released (Environment access missing, no approval method, ambiguous/missing entry, empty field, or unshowable text). |
+| `126` | Not approved (cancelled or failed Touch ID / YubiKey / Mac password). |
+| `127` | Executable not found or could not start. |
+
+## Limits of Environment access
+
+Riegel passes the approved fields directly to the command. Anything it prints can appear in an agent transcript. It does **not** defend against malware already running as your macOS user that deliberately races the binary, swaps files while the sheet is open, or inspects the child process's environment. Keep in mind:
+
+- Riegel replaces exact copies of approved values with `[REDACTED]` in stdout and stderr separately. Encoded values, output split across streams, files and network traffic can still expose a secret. The time limit never revokes a token.
+- The command starts with `PATH=/usr/bin:/bin`, a private temporary `HOME` and the approved variables. Both names are reserved. Riegel uses your shell's original `PATH` only to locate the executable.
+- YubiKeys are touch-only (no PIN): anyone who can touch a plugged-in key can approve.
+
+<Note>
+Approving `riegel run` from a connected iPhone with Face ID is in development on the `feat/relay` branch. See the [Relay preview](/docs/relay).
+</Note>

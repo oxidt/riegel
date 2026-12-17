@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+  "name": "Riegel",
+  "version": "0.1.0",
+  "description": "Autofill from your local Riegel vault",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnrOj6pmNvO14zLL2QXnaGsWbVfATVXCzU0603UP1FaG1Fy4R3Qqkqz7a2tFlTJ8aX4ZytqJzDWptoWpEMmFinFF1aCMW6grSh35egT9o25X7kTKLyl7OAY0u+FTq6cM8Tvp2oDeUtbOqq+DZPXiYYI01Kg3JQnRgOmb+AtPzl7nETwMJsMH0cdQ5i7XsYeQvnD3PLvs3nL6/gdGmtIBl3JIfOU9DwBpd8NW/8dX9+xGbMBttrF3fDf7YV6GE2bneforEsTZsEv185ytFV24ysypu9K7pC2kdgedqUTzqj+3MRTQV/2Q0ghSHzDR2ey0zvmo90BrmBgV1RW3gPpVuYwIDAQAB",
+  "permissions": [
+    "nativeMessaging",
+    "activeTab",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Riegel",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*/*",
+        "http://localhost/*"
+      ],
+      "js": [
+        "passkey-page.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://*/*",
+        "http://localhost/*"
+      ],
+      "js": [
+        "passkey-bridge.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "menu.html"
+      ],
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ]
+    }
+  ]
+}

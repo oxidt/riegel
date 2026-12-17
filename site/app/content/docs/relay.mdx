@@ -1,0 +1,43 @@
+---
+title: "Relay & iPhone approvals"
+description: "Preview of the upcoming self-hostable relay for approving riegel run on your iPhone with Face ID and triggering instant sync."
+---
+
+<Note>
+**Coming soon.** The relay (`riegel-relay`), iPhone approvals for `riegel run`, and instant sync signals are actively built on the `feat/relay` branch and are not merged to `main` or included in a release yet.
+</Note>
+
+`riegel-relay` is a small, self-hostable service in its own crate (keeping server dependencies out of the Riegel apps). You point Riegel at it by URL, and it handles three jobs without ever seeing a secret:
+
+1. **Wake** your iPhone via Apple Push Notification service (APNs).
+2. **Carry** encrypted approval requests from `riegel run` to your iPhone and the sealed answer back.
+3. **Signal** open devices when a vault changes so they sync immediately instead of waiting.
+
+Your S3 bucket stays the only place encrypted vault data lives. The relay never holds a vault key and cannot read a request, an answer, or your vault.
+
+## Approving `riegel run` on your iPhone
+
+When your Mac's vault is locked (for example, clamshell mode or away from Touch ID), `riegel run` can route the approval to a connected iPhone:
+
+1. **Connect once (both vaults unlocked):** On your Mac, choose **Approve on iPhone…** to show a short-lived QR code (10 minutes, no secrets). Your iPhone scans it, verifies the Mac against the vault's device list, and asks you to confirm that this Mac may request approvals.
+2. **Request while locked:** When `riegel run` runs, the Mac sends structured fields (vault id, entry name, field, variable name, resolved executable path, arguments, folder, time limit, a one-time key, and a 2-minute expiry), encrypted to your iPhone's approver key and signed with the Mac's request key.
+3. **Verified before waking:** The relay verifies the Mac's signature against the keys your phone registered before storing the request or sending an empty wake notification ("Approval request from Mac mini"). Unknown or unsigned senders never cause a notification.
+4. **Your phone writes the sentence:** The iPhone fetches and decrypts the request, re-verifies the signature, and rebuilds the approval sentence itself using the exact same Rust display rules as the Mac:
+   `Mac mini wants "Stripe key" password as STRIPE_KEY from the vault "Personal" for "/opt/homebrew/bin/bun run deploy" in "/Users/.../shop" for 10 minutes.`
+5. **Approve with Face ID (or Deny):** On approval, the iPhone looks up the entry in its own copy of the vault, seals the value to the request's one-time answer key, and posts it back. `riegel run` unseals the value and starts the command — the Mac's vault never unlocks.
+
+## Instant sync signals
+
+When any device writes a new synced version to your S3 bucket, it posts a lightweight change hint to the relay. Open devices connected to that vault receive the hint and trigger a normal S3 sync right away.
+
+Because the signal is only a hint:
+
+- A forged signal costs at most one normal sync (rate-limited to one per 5 seconds) and can never make a device accept data.
+- A withheld or dropped signal simply means syncing later, as before.
+
+## Self-hosting and security properties
+
+- **Zero-knowledge relay:** The relay cannot read vault contents, entry names, commands, or values, and cannot distinguish an approval from a denial.
+- **Revocation:** Removing a Mac from the vault ends its approval connection on every phone that has synced the removal, and ends its change channel on the next sync key rotation.
+- **Push notifications for self-hosters:** Apple push keys belong to whoever publishes the iPhone app. The wake step is isolated internally so self-hosted relays will be able to delegate waking an iPhone through a publisher-run push gateway without exposing requests or vault data.
+- **Accepted limits:** The relay sees metadata (mailbox/channel ids, timing, sizes, IP addresses, push tokens). The phone trusts an honest `riegel run` on the connected Mac to run the command it described and enforce the time limit.

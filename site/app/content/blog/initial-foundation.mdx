@@ -1,0 +1,17 @@
+---
+title: "Building Riegel: vault core, desktop, iPhone, and S3 sync"
+description: "The foundation of Riegel: Rust vault core, CLI, Chromium extension, Touch ID and YubiKey unlock, TOTP, S3 sync, and SwiftUI iPhone app."
+date: "2026-11-19"
+author: "riegel"
+tags: ["Changelog", "Sync", "iPhone"]
+---
+
+Riegel started as a local-first, zero-knowledge password manager built in Rust with small, auditable components:
+
+- **Vault core & CLI:** Argon2id (64 MiB) + AES-256-GCM local vault format, `riegel init`, `add --generate`, `get --copy` (30-second clipboard clear), TOTP one-time codes, multiple vaults (`riegel vault`), and `riegel rotate-key`.
+- **Hardware unlock:** Touch ID via macOS Data Protection Keychain, YubiKey touch unlock, and hardware-backed Windows Hello.
+- **Desktop & browser:** Dioxus macOS desktop app styled with `oxidt-ui`, plus a Chromium MV3 extension with isolated inline autofill and signed-caller native host checks.
+- **BYO S3 sync & iPhone app:** End-to-end encrypted sync through any S3-compatible bucket with conditional writes, paired with a native SwiftUI iPhone app supporting Face ID unlock and offline access.
+- **Hardening:** Multiple security review rounds covering URL matching, atomic vault writes, lock-file safety, and classified sync errors.
+
+Head to [Getting started](/docs/getting-started) to build and run Riegel on macOS.

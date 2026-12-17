@@ -1,0 +1,15 @@
+{
+  "authors": {
+    "riegel": {
+      "name": "Riegel",
+      "bio": "Release notes, milestones, and previews from building Riegel."
+    }
+  },
+  "posts": [
+    "iphone-approvals-preview",
+    "all-vaults-and-agent-runs",
+    "autofill-and-passkeys",
+    "format-4-history-and-per-device-keys",
+    "initial-foundation"
+  ]
+}

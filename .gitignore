@@ -1,0 +1,11 @@
+target/
+extension/node_modules/
+scripts/webauthn/node_modules/
+extension/dist/
+dist/
+*.pem
+*.provisionprofile
+.playwright-mcp/
+crates/riegel-desktop/oxidt-ui.css
+crates/riegel-desktop/node_modules/
+.claude/worktrees/

@@ -1,0 +1,53 @@
+---
+title: "Mac app & browser"
+description: "Desktop vault manager, menu bar, All Vaults, Mac AutoFill for Safari and Mac apps, and the Chromium extension."
+---
+
+On macOS, Riegel ships as a single signed app bundle (`dist/Riegel.app`) that provides the desktop vault manager, menu bar icon, native Mac AutoFill extension, CLI, and Chromium native messaging host.
+
+## Desktop app and menu bar
+
+Launching `Riegel.app` opens the desktop vault manager and places a Riegel icon in the menu bar (**Open Riegel**, **Lock**, **Quit Riegel**). Closing the window keeps Riegel running in the menu bar; `⌘Q` quits completely. Auto-lock triggers after 5 idle minutes whether the window is open or closed.
+
+Daily controls stay on screen — entry list, search, entry details, add/edit, lock, and one sync status indicator (click it to sync now). Less frequent actions (**Connect a device**, **Sync settings**, **Devices**, **Recently deleted**, **Set aside**, **Approvals…**, **Vault details…**) live in the sidebar's `⋯` menu.
+
+## Multi-vault and All Vaults
+
+You can keep separate vaults (for example, `Personal`, `Work`, and `Ops`), each with its own local key, sync settings, and remote S3 object.
+
+When you have two or more vaults, the desktop switcher offers **All Vaults** — a single list and search across every open vault:
+
+- Picking **All Vaults** unlocks each closed vault with its own unlock method and links its local key inside the vault you unlocked directly (local only, never synced). From then on, one unlock opens the linked vaults together.
+- Choosing **Skip** keeps a vault apart so it is not asked again. You can link or unlink vaults later from the vault menu (**⋯ → Link another vault…**).
+- Picking a single vault makes it active for the CLI and browser without locking the other open vaults. Only the desktop app follows links (one level deep); the CLI, `riegel run`, the browser extension, and AutoFill always open one vault.
+- Each vault can have a custom symbol and colour under **⋯ → Vault details…**, which also shows its file path.
+
+## Mac AutoFill (Safari and Mac apps)
+
+`macos/bundle.sh` embeds the sandboxed AutoFill Credential Provider extension inside `Riegel.app/Contents/PlugIns`. To enable it:
+
+1. Open `dist/Riegel.app` once after building.
+2. Go to **System Settings → General → AutoFill & Passwords → AutoFill from** and turn on **Riegel**.
+
+Mac AutoFill serves vaults that have Touch ID enabled and unlocks them with Touch ID only (one prompt per vault, never the master password). It supports password suggestions, a searchable **For This Website** list, passkey sign-in, and saving new passkeys (triggering a quick sync of up to ~5 seconds).
+
+<Note>
+Mac AutoFill reads vaults in the default `~/Library/Application Support/riegel/` folder. Suggestions are refreshed by the extension itself after each unlock or passkey save; if a suggestion is stale, Riegel refuses it and opens the full list.
+</Note>
+
+## Chromium extension (Chrome, Brave, Edge)
+
+The MV3 browser extension provides inline password autofill, TOTP codes, and passkeys in Chromium browsers. Choose **Riegel → Connect Browsers…** after moving the app to Applications. Repeat this step if you move the app later.
+
+For a source build, register the host and build the extension from the repo root.
+
+```sh
+riegel install-host
+(cd extension && bun install && bun run build)
+```
+
+Load `extension/dist` unpacked in `chrome://extensions`.
+
+- **Signed-caller verification:** On macOS, the native messaging host verifies the calling browser's code signature (`SecCode`) against known browser team IDs (Chrome, Brave, Edge) before ever offering Touch ID.
+- **Isolated in-page menu:** Credentials are shown inside an extension-owned iframe that only accepts clicks while visible; page scripts cannot request credentials.
+- **Passkeys** support ES256 and ML-DSA-44/65/87 in the top frame with verification for each request. Choose **Use the browser instead** for Chrome's own dialog. The browser also handles iframes, conditional mediation, unsupported algorithms and security keys.

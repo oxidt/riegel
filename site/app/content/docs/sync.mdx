@@ -1,0 +1,65 @@
+---
+title: "S3 sync"
+description: "End-to-end encrypted sync through your own S3-compatible bucket with per-device HPKE keys and conditional writes."
+---
+
+Sync in Riegel is optional and zero-knowledge. Instead of a vendor cloud, your vault syncs as a single encrypted object (`<prefix><vault-id>.json`) inside any S3-compatible bucket that supports conditional writes (such as AWS S3 or RustFS).
+
+## Requirements
+
+- **Conditional writes:** `riegel sync init` checks with a test object that the bucket rejects stale conditional `PUT`s and refuses to initialize otherwise.
+- **HTTPS endpoint:** Endpoints must use `https://` (`http://` is allowed only for `localhost`). HTTP redirects are never followed.
+- **Minimal permissions:** Sync works without `s3:ListBucket` — it only reads, conditionally writes, and deletes the vault's own objects.
+
+## Set up sync
+
+In the desktop app, choose **⋯ → Set up sync…** in the sidebar. On the CLI:
+
+```sh
+riegel sync init \
+  --endpoint https://s3.eu-central-1.amazonaws.com \
+  --region eu-central-1 \
+  --bucket my-bucket \
+  --prefix riegel/ \
+  --access-key-id AKIA...
+```
+
+You are prompted for the S3 secret access key. Sync is per vault — each vault has its own id, keys, and remote object, and several vaults can safely share one bucket and prefix.
+
+## Connecting another device
+
+Nothing secret is ever copied by hand between devices. Each device keeps its own master password, local key, and P-256 device key pair.
+
+1. On an already synced device, run `riegel sync pair --qr` (or **⋯ → Connect a device…** in the desktop app).
+2. On the new device, run `riegel sync join` (or scan the QR code on iPhone).
+3. Type the 6-digit verification code shown on the new device back on the first device.
+
+The pairing code is valid for 10 minutes and one device. It holds no vault key and no S3 secret; once confirmed, S3 credentials and the current sync key are transferred sealed to the new device's public key.
+
+## Removing a device and key rotation
+
+```sh
+riegel sync devices
+riegel sync remove-device "Old MacBook"
+```
+
+Removing a device rotates the shared sync key to a new epoch in the same write — the removed device cannot decrypt anything written afterwards, and other devices keep syncing without re-pairing. Devices and recovery kits added by that device are listed and can be removed alongside it with `--with-added`.
+
+<Note>
+A removed device still knows the bucket's S3 access key until you rotate it at your storage provider. Without rotating the provider key, it cannot read new data or forge entries accepted by up-to-date devices, but it could delete or overwrite the remote object.
+</Note>
+
+To rotate the shared sync key without removing a device, run `riegel sync rotate`. To replace only the local device's vault key, run `riegel rotate-key`.
+
+## Recovery kits and repair
+
+- **Recovery kit:** `riegel sync recovery-kit` prints an emergency string and QR code to recover the vault with `riegel sync recover` if all devices are lost. Treat it like the vault itself (it contains the S3 credentials), and generate a new kit after removing a device.
+- **Repair:** If the remote object is damaged, rolled back, or missing, sync reports the problem and refuses to overwrite anything silently. Run `riegel sync repair` to upload this device's vault after a typed confirmation listing every device that will receive the new key.
+
+## Conflict resolution and offline work
+
+Riegel works fully offline and merges changes per field when connectivity returns:
+
+- Edits to different fields of the same entry on two devices both survive.
+- Concurrent edits to the same field resolve deterministically by revision counter (and a fixed device order on ties — clocks play no part). The losing value is never discarded; it stays flagged in the entry's [history](/docs/history).
+- `add`, `rm`, `match-mode`, `set-otp`, the desktop app, and the browser host sync automatically; a failed sync only warns.

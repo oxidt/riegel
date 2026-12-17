@@ -1,0 +1,29 @@
+set dotenv-load := true
+
+# Needs `cargo install topcoat-cli --version 0.12.1 --locked`.
+
+default:
+    @just --list
+
+# Build, bundle assets and reload on change.
+serve:
+    PORT=8082 topcoat dev --package riegel-site
+
+build:
+    cargo build --release -p riegel-site
+    topcoat asset bundle --release --package riegel-site
+
+fmt:
+    topcoat fmt --rustfmt src
+
+fmt-check:
+    topcoat fmt --check --rustfmt src
+
+clippy:
+    cargo clippy -p riegel-site --all-targets -- -D warnings
+
+test:
+    cargo test -p riegel-site-core
+    cargo test -p riegel-site
+
+check: fmt-check clippy test

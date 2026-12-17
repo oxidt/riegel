@@ -1,0 +1,28 @@
+---
+title: "All Vaults and approved agent runs"
+description: "Unified All Vaults search with linked unlocks, per-vault icons, and biometric- or YubiKey-gated secrets for coding agents via riegel run."
+date: "2026-11-21"
+author: "riegel"
+tags: ["Changelog", "Desktop", "Agents"]
+---
+
+Two major milestones landed on `main` for multi-vault workflows and coding-agent security.
+
+## All Vaults and linked unlocks
+
+With two or more vaults, the desktop app's switcher now offers **All Vaults** — one list and one search across every open vault.
+
+- **Local-only linking:** Picking **All Vaults** unlocks each closed vault and stores its local key inside the vault you unlocked directly (never synced). From then on, one unlock opens the linked vaults together. Choosing **Skip** keeps a vault apart.
+- **Per-vault icons and details:** Every vault gets an icon (initial letter on a deterministic colour, or a custom symbol and colour in **⋯ → Vault details…**, which also shows the file path with **Copy path** and **Show in Finder**).
+- **Scoped everywhere else:** Picking a single vault makes it active for the CLI and browser without locking the other open vaults. Only the desktop app follows links; CLI, `riegel run`, browser, and AutoFill stay scoped to one vault.
+
+## Secrets for agents (`riegel run`)
+
+`riegel run` hands one or more named fields to a child command's environment after you approve the exact command, folder, and `--for` time limit. The command can read, print, or store those values.
+
+- **Touch ID or YubiKey, never master password:** Uses Touch ID (or the Mac login password when `--allow-password` is enabled and no sensor is usable), falling back to a registered, plugged-in YubiKey with a frontmost approval window. Cancel or failure ends immediately (exit 126).
+- **Exactness and teardown:** Resolves the executable path before showing the sheet, refuses ambiguous or spoofable characters, and stops the entire child process group on exit or timeout.
+- **Approvals dialog:** On macOS, **⋯ → Approvals…** lets you toggle Touch ID (and Mac login password fallback) and inspect registered YubiKeys.
+- **Clearer Touch ID sheets everywhere:** Every CLI and browser Touch ID prompt now states the exact action and entry or vault being released.
+
+See [Secrets for agents](/docs/agents) for the full reference.

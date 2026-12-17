@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 223 389 606" role="img" aria-label="Riegel">
+  <!-- Menu bar template image: mark.svg with the eyes cut out (macOS uses only the alpha). -->
+  <mask id="eyes">
+    <rect x="-6" y="223" width="389" height="606" fill="#fff"/>
+    <ellipse cx="143" cy="422" rx="27" ry="39"/><ellipse cx="243" cy="422" rx="27" ry="39"/>
+  </mask>
+  <g fill="#000" mask="url(#eyes)"><circle cx="188.5" cy="432" r="155"/><path d="M133 560V755Q133 775 153 775H182Q202 775 202 755V742H219V755Q219 775 239 775H267Q287 775 287 755V693Q287 673 267 673H235V560Z"/></g>
+</svg>

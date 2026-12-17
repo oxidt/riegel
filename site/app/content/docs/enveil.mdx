@@ -1,0 +1,37 @@
+---
+title: "Riegel & Enveil"
+description: "Why personal logins and break-glass ops secrets stay in Riegel while application, CI, and Kubernetes secrets live in Enveil."
+---
+
+Use Riegel for credentials you unlock yourself. Enveil is a self-hosted secrets server for applications, teams and CI. You can use either independently.
+
+## What belongs in Riegel
+
+Riegel is owned by a person, unlocked on hardware you hold, and works completely offline even when your servers and clusters are down:
+
+- **Personal logins, passkeys, and TOTP codes** across Safari, Mac apps, iPhone AutoFill, and Chromium browsers.
+- **Break-glass and bootstrap credentials:** Enveil's own `ENCRYPTION_KEY`, Kubernetes cluster admin credentials, DNS/registrar logins, cloud root accounts, and S3 bucket keys.
+- **Local agent access** through [approved API reads](/docs/agents) or a trusted command that needs the credential.
+
+## What belongs in Enveil
+
+Enveil supports these workflows for applications and unattended agents.
+
+- **Project environments** (`dev`, `staging`, `prod`) with protected-environment admin locks.
+- **Machine identities and OIDC federation** for CI jobs and Kubernetes workloads — no static tokens stored in repos or clusters.
+- **Proxy-only agent execution:** `enveil run --proxy` gives an unattended agent placeholder tokens while the server injects real values only on allowed HTTPS hosts.
+- **Governance and recovery:** Read budgets, centralized audit trail, non-disclosing `rollback`, and 30-day `undelete`.
+
+## Side-by-side comparison
+
+| Dimension | Riegel | Enveil |
+| --- | --- | --- |
+| **Custody model** | Zero-knowledge local vault; S3 bucket sees ciphertext only | Self-hosted server with per-project envelope encryption (AAD-bound) |
+| **Unlock & auth** | Touch ID, Face ID, Windows Hello (TPM), YubiKey, master password | Passkey / OAuth browser login, scoped machine tokens, OIDC federation |
+| **Agent execution** | Approved GitHub, Cloudflare and custom GET reads, or command credentials via `riegel run` | `enveil run --proxy`: unattended proxy-only injection + optional approval grants |
+| **Failure & break-glass** | Works completely offline; stores Enveil's `ENCRYPTION_KEY` & cluster admin creds | Online policy engine for apps, MCP servers, CI, and Kubernetes pods |
+| **Recovery** | 10 versions per field, 90-day Recently deleted, local Set aside | Append-only version history, non-disclosing rollback, 30-day undelete |
+
+## Avoiding circular break-glass
+
+When your secrets server itself goes down or needs to be redeployed from scratch, you cannot fetch its master encryption key from inside it. Storing Enveil's `ENCRYPTION_KEY`, your database recovery credentials, and your DNS/cloud root logins in Riegel guarantees you can always bootstrap or recover Enveil from your laptop or iPhone with zero server dependencies.

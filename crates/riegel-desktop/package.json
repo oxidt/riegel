@@ -1,0 +1,11 @@
+{
+  "name": "riegel-desktop-css",
+  "private": true,
+  "scripts": {
+    "css": "./css.sh"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.1.18",
+    "tailwindcss": "4.1.18"
+  }
+}

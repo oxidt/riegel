@@ -1,0 +1,16 @@
+# Standalone Site project commands.
+
+default:
+    @just --list
+
+serve:
+    cd app && just serve
+
+build:
+    cd app && just build
+
+check:
+    cd app && just check
+
+fmt:
+    cd app && just fmt

@@ -1,0 +1,88 @@
+# Xcode signs the AutoFill extension and XPC broker. macos/bundle.sh
+# embeds both into the Rust-built Riegel.app.
+name: RiegelMac
+options:
+  deploymentTarget:
+    macOS: '14.0'
+settings:
+  base:
+    SWIFT_VERSION: '6.0'
+    ARCHS: arm64
+    MACOSX_DEPLOYMENT_TARGET: '14.0'
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: BGST57SQUV
+    ENABLE_HARDENED_RUNTIME: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    MARKETING_VERSION: 0.1.0
+    CURRENT_PROJECT_VERSION: '1'
+    OTHER_LDFLAGS: ['$(inherited)', '-framework', 'Security']
+targets:
+  RiegelAutoFill:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: ../ios/AutoFill
+        excludes: [Info.plist, '*.entitlements']
+      - path: ../ios/Sources/Shared.swift
+      - path: ../ios/Sources/AutoFillIdentities.swift
+      - path: Generated/RiegelCore.swift
+    dependencies:
+      - framework: Generated/RiegelCore.xcframework
+        embed: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.oxidt.riegel.autofill
+        INFOPLIST_FILE: AutoFill/Info.plist
+        CODE_SIGN_ENTITLEMENTS: AutoFill/RiegelAutoFill.entitlements
+        PRODUCT_NAME: RiegelAutoFill
+  RiegelBroker:
+    type: xpc-service
+    platform: macOS
+    sources: [Broker/main.m]
+    dependencies:
+      - framework: Generated/RiegelCore.xcframework
+        embed: false
+      - sdk: AppKit.framework
+      - sdk: IOKit.framework
+      - sdk: LocalAuthentication.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.oxidt.riegel.broker
+        INFOPLIST_FILE: Broker/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Broker/RiegelBroker.entitlements
+        CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+        CLANG_ENABLE_OBJC_ARC: YES
+        PRODUCT_NAME: RiegelBroker
+  # Not shipped: the Rust app is the real container. Building it makes Xcode
+  # keep the app's provisioning profile (com.oxidt.riegel with the AutoFill
+  # entitlement) current, which bundle.sh signs Riegel.app with.
+  RiegelAutoFillHost:
+    type: application
+    platform: macOS
+    sources: [AutoFill/Host]
+    dependencies:
+      - target: RiegelAutoFill
+      - target: RiegelBroker
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.oxidt.riegel
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_ENTITLEMENTS: AutoFill/Host/Host.entitlements
+        PRODUCT_NAME: RiegelAutoFillHost
+    scheme:
+      testTargets: [RiegelAutoFillTests]
+  RiegelAutoFillTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests
+      - path: ../ios/Sources/Shared.swift
+      - path: ../ios/Sources/AutoFillIdentities.swift
+      - path: Generated/RiegelCore.swift
+    dependencies:
+      - framework: Generated/RiegelCore.xcframework
+        embed: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.oxidt.riegel.autofill.tests
+        GENERATE_INFOPLIST_FILE: YES

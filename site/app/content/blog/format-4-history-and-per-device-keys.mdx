@@ -1,0 +1,24 @@
+---
+title: "Format 4 history, Set aside, and per-device sync keys"
+description: "Field-level version history, 90-day Recently deleted, local Set aside protection, per-device HPKE keys, and QR code pairing."
+date: "2026-11-20"
+author: "riegel"
+tags: ["Changelog", "Sync", "Security"]
+---
+
+We upgraded Riegel's sync protocol through format 3 (per-device keys) and format 4 (field-level change log), hardening multi-device sync and recovery without adding a vendor server.
+
+## Per-device keys and QR pairing
+
+- **Individual device keys:** Every device now has its own P-256 key pair, and shared sync keys advance in versioned epochs with HMAC proofs so a removed device cannot introduce a key or re-add itself.
+- **10-minute QR pairing:** `riegel sync pair --qr` and **⋯ → Connect a device…** replace static join strings. The pairing code holds no vault key or S3 secret and requires typing a 6-digit confirmation code from the new device.
+- **Removal, recovery, and repair:** `riegel sync remove-device` rotates the sync key in one write; `riegel sync recovery-kit` and `riegel sync recover` handle total device loss; `riegel sync repair` recovers damaged or rolled-back remote objects after explicit confirmation.
+
+## Field history, Recently deleted, and Set aside (format 4)
+
+- **Field-level history:** Keeps the 10 newest versions of every field (`riegel history`, `riegel restore --to`, and **⋯ → History…** on Mac and iPhone). Concurrent edits to different fields both survive; same-field conflicts keep the losing value flagged in history.
+- **Recently deleted:** Deleted entries stay restorable for 90 days (`riegel deleted`, `riegel undelete`) before purging cleanly across devices.
+- **Set aside:** Changes removed locally by a sync (for instance, edits to a purged entry or from a removed device) are kept locally for 90 days in **Set aside** with a dismissible notice, so remote copies can never silently destroy local data.
+- **4 KiB padding:** Remote sync objects are padded to multiples of 4 KiB.
+
+See [S3 sync](/docs/sync) and [History, trash & set aside](/docs/history) for details.

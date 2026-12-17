@@ -1,0 +1,41 @@
+---
+title: "iPhone app"
+description: "Native SwiftUI iPhone app with Face ID, AutoFill passwords and passkeys, and QR code pairing."
+---
+
+The `ios/` directory contains a native SwiftUI iPhone app backed by the same Rust core (`riegel-core` and `riegel-platform` through UniFFI). It connects to vaults synced from your Mac and works completely offline once joined.
+
+## Connecting an iPhone
+
+1. On your Mac, open **⋯ → Connect a device…** in the desktop app, or run `riegel sync pair --qr` in the terminal.
+2. On your iPhone, tap **Connect to Your Vault** and scan the QR code (or paste the pairing code).
+3. Name your iPhone and choose a master password for this device.
+4. Type the 6-digit verification code shown on your iPhone back on your Mac.
+
+The pairing code expires after 10 minutes, holds no vault key or S3 secret, and transfers the S3 configuration sealed to your iPhone's newly generated device key.
+
+<Note>
+A real iPhone cannot reach `localhost`. Make sure your vault syncs to an HTTPS S3-compatible endpoint that the phone can reach.
+</Note>
+
+## Face ID and AutoFill
+
+After connecting a vault, a short setup flow offers **Face ID** and then **AutoFill** (using the system prompt on iOS 18, or opening Settings on iOS 17). You can also check or change AutoFill status anytime under the vault menu's **AutoFill…** item.
+
+- **Face ID keys** are stored in the iOS Keychain (`ThisDeviceOnly`, bound to the current biometric enrollment) inside Riegel's App Group (`group.com.oxidt.riegel`).
+- **AutoFill** serves vaults that have Face ID turned on and unlocks them with Face ID only — never the master password.
+- **Passwords and passkeys** work in Safari and native iOS apps: suggestions match the current site, the sheet searches all entries, and newly created passkeys are saved after confirmation and synced right away (bounded to ~5 seconds).
+- **Auto-lock:** The app locks automatically after 1 minute in the background.
+
+## Syncing and device lifecycle
+
+The iPhone app syncs after unlock, after every edit, on pull-to-refresh, and when returning to the foreground. Entries preserve unknown fields added by newer versions, so Mac and iPhone builds can update independently.
+
+If you remove the iPhone from the vault on your Mac:
+
+- The iPhone keeps its local copy of the entries and displays a clear notice that it was removed.
+- It stays readable offline and only deletes the local vault if you explicitly choose to delete it.
+
+## Current scope
+
+The iPhone app focuses on daily lookup, editing, AutoFill, passkeys, and viewing the read-only device list. Setting up a new synced bucket, approving or removing other devices, creating recovery kits, and iPad layouts are handled on the Mac for now.

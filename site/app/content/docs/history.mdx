@@ -1,0 +1,45 @@
+---
+title: "History, trash & set aside"
+description: "Per-field version history, 90-day Recently deleted recovery, and local Set aside protection against hostile rollbacks."
+---
+
+Format 4 vaults store changes as a field-level change log. Every edit, deletion, and conflict is tracked so you can inspect what changed, which device made the change, and roll back individual entries without losing work.
+
+## Field history
+
+View an entry's history from the CLI or in the Mac and iPhone apps (**entry ⋯ → History…**):
+
+```sh
+riegel history GitHub
+riegel history GitHub --reveal
+riegel restore GitHub --to 2
+```
+
+- **Bounded retention:** Riegel keeps the **10 newest versions of each field** and prunes older ones without changing the current state.
+- **Safe display:** History shows entry name, website, username, and URL match mode plainly. Passwords, one-time codes, notes (which often hold recovery codes or secrets), and unknown fields from newer versions remain masked until you explicitly reveal them. Passkey private keys are never shown — only the site, username, and creation date.
+- **Concurrent edits:** When two devices edit the same field offline, one value becomes current and the other remains in the history, flagged as concurrent, ready to restore if needed.
+- **Restoring:** Restoring a past version creates a new change in the history rather than rewriting past records.
+
+## Recently deleted
+
+Deleting an entry with `riegel rm` or in the apps moves it to **Recently deleted** instead of destroying it immediately:
+
+```sh
+riegel deleted
+riegel undelete GitHub
+```
+
+In the desktop app, open **⋯ → Recently deleted** in the sidebar (or the vault menu on iPhone).
+
+- Deleted entries remain restorable for **90 days** with a countdown showing the days remaining.
+- After 90 days, the entry is purged across devices and replaced by a small tombstone. A purge is final — later edits from an offline device will not resurrect a purged entry.
+
+## Set aside
+
+A remote copy in your S3 bucket can hide local data, but it can never silently destroy it within 90 days.
+
+Whenever a sync has to remove local changes from your vault — for example, values written only by a removed device, or edits made to an entry that was purged elsewhere — Riegel moves those changes into a local-only **Set aside** store:
+
+- Set-aside items stay on your device for **90 days** and never sync back to the bucket.
+- A single dismissible notice appears in the sync status line (and prints once on `riegel sync`) whenever something is set aside.
+- Set-aside changes appear both in the entry's history and in **⋯ → Set aside** (shown only while non-empty). Restoring one brings it back as a normal change.

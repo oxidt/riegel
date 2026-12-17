@@ -1,0 +1,10 @@
+/* Tailwind input for the desktop UI. Build with ./css.sh, which writes
+   oxidt-ui.css (an import of the pinned oxidt-ui theme) and assets/app.css. */
+@import "tailwindcss" source(none);
+@import "./oxidt-ui.css";
+@source "./src";
+
+@layer base {
+    html, body { height: 100%; margin: 0; background: var(--color-base-100); }
+    body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+}

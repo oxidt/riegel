@@ -1,0 +1,33 @@
+# Public branding. Content, configuration and assets are embedded at compile time.
+name = "Riegel"
+description = "Local-first, zero-knowledge password manager and ops vault in Rust. Touch ID, Face ID & YubiKey unlock, native AutoFill & passkeys, E2EE S3 sync, and approved secrets for coding agents."
+# Override SITE_URL in production; this origin is used in canonical URLs and feeds.
+url = "http://localhost:8082"
+tagline = "Local-first · Zero-knowledge · Rust · macOS · iOS · Chromium"
+hero_title = "Your logins stay on your devices."
+hero_subtitle = "Your agents ask first."
+hero_description = "Riegel is a local password manager and ops vault built in Rust. Unlock with Touch ID, Face ID or a YubiKey. Sync end-to-end encrypted through your own S3 bucket. Approve a specific API read and give your coding agent the result while Riegel keeps the token."
+cta_label = "Get started"
+cta_href = "/docs/getting-started"
+repo_href = "https://github.com/oxidt/riegel"
+enveil_href = "/docs/enveil"
+footer_note = "Local password & ops vault by Oxidt."
+
+[[features]]
+title = "Touch ID, Face ID & YubiKey"
+description = "macOS Data Protection Keychain bound to the current fingerprints, Face ID on iPhone, and YubiKey touch as a hardware fallback. Re-enrolling a finger invalidates the key automatically."
+[[features]]
+title = "Passkeys & native AutoFill"
+description = "Passkeys and logins in Safari, Mac apps, iPhone AutoFill and Chrome, Brave or Edge. Every browser request verifies the signed browser caller and re-checks the page origin."
+[[features]]
+title = "Bring-your-own S3 sync"
+description = "End-to-end encrypted sync through any S3-compatible bucket with conditional writes. Per-device HPKE keys, padded ciphertexts, field-level merges and key rotation when a device is removed."
+[[features]]
+title = "Approved agent runs"
+description = "Approve a GitHub issue lookup and give the agent only the title. For trusted commands that need credentials, approve individual fields with riegel run."
+[[features]]
+title = "History, trash & set aside"
+description = "The newest versions of every field, 90 days of Recently deleted, and a local Set aside store, so a hostile bucket rollback never silently destroys your edits."
+[[features]]
+title = "Multi-vault & menu bar"
+description = "Separate Personal, Work and Ops vaults with their own keys and S3 objects, or an All Vaults search in the desktop app while CLI, browser and AutoFill stay scoped to one vault."

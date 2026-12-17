@@ -1,0 +1,788 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		21E6258F6C6B5A9CCC058C11 /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3A6532C1113602E450F90B3 /* Shared.swift */; };
+		29162D6396259CC27A4D20CC /* CredentialProviderViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68D781757CE746972414B74E /* CredentialProviderViewController.swift */; };
+		382BABDB0BB9D8BE5E431E6C /* RiegelCore.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3634BB34D0612D71A71A4FDB /* RiegelCore.xcframework */; };
+		45AFAADF29F8F9D5284B743A /* VaultMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07388F44FBA04C1E35C0337C /* VaultMenu.swift */; };
+		511FC1C48DC3CB62BF3769CA /* RiegelCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B1B79B7537137D640A9421 /* RiegelCore.swift */; };
+		54D41E34A0493C9C30773212 /* AutoFillIdentities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 832A3C4ACABC5455DEC1CD3C /* AutoFillIdentities.swift */; };
+		57641BFC16B38F1902F0D98E /* FaceIDKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B06F8380FE3E5320ED9D268 /* FaceIDKeys.swift */; };
+		5FB73C210A24BD99A17443D6 /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3A6532C1113602E450F90B3 /* Shared.swift */; };
+		66C6DF7E674A19B6008FA145 /* Support.swift in Sources */ = {isa = PBXBuildFile; fileRef = C433EE18CA5F72912C09E0E3 /* Support.swift */; };
+		7F30B5FA4464B7EA93D17CE3 /* AutoFillModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47A8AD552B55F3AE48ADACED /* AutoFillModel.swift */; };
+		82574C150528441232280F03 /* InteropTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0540E6E522481D658F602C40 /* InteropTests.swift */; };
+		844A0AF8062D16C7FB020E71 /* EntryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43B35C962926338DC36BBD57 /* EntryDetailView.swift */; };
+		8FC7341045A4545EB433A181 /* VaultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3780D9FD0FC5C85BED754E7F /* VaultView.swift */; };
+		93C9D18D6D31E9344617FC6C /* RiegelCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B1B79B7537137D640A9421 /* RiegelCore.swift */; };
+		9BC9DEF3D7EACEC12A662E5C /* QRScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 170F9D074924E671A05E0C5F /* QRScanner.swift */; };
+		9D6CF347B2C20A3E36D90805 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C16C70E48216F6573D5FF59 /* SetupView.swift */; };
+		9F7BB00076EE9936098F0CC0 /* WalkthroughUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AF69D4F5FF9079B69F6BED4 /* WalkthroughUITests.swift */; };
+		ACF719679FC2009E42DC386C /* Setup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26B87C3A0E2A14F94D758453 /* Setup.swift */; };
+		B11038BC73F409CEFB0F7920 /* SetupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11CB00FAA4994A85003E24F1 /* SetupTests.swift */; };
+		C0A803E752865C981D9288BA /* RiegelApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4D3A81575F2F5576E2908AB /* RiegelApp.swift */; };
+		C886A89F3007E41D946F78DD /* FaceIDKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B06F8380FE3E5320ED9D268 /* FaceIDKeys.swift */; };
+		C9771344C0F27F7A1CA2668E /* RiegelAutoFill.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 62099AA957A1260D80A33571 /* RiegelAutoFill.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CADF747DE5C4637D27B29214 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 776C4148E52B79F1879A17AE /* Assets.xcassets */; };
+		CC6D491FFC47CC8813486C53 /* AutoFillIdentities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 832A3C4ACABC5455DEC1CD3C /* AutoFillIdentities.swift */; };
+		CFB21FA69DD0DAC11A368CA9 /* EntryEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A6F30025380DC5E43285F2C /* EntryEditView.swift */; };
+		D38BDD6E6B0A8269205927AD /* ConnectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64DAE0066FF5F09D13E366E1 /* ConnectView.swift */; };
+		DBEDE22912E38C98F35DCC8F /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E1463EE93D4EA2FA1614DEB /* AppModel.swift */; };
+		DD0DC64CDB3F1E5B50236FD5 /* RiegelCore.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3634BB34D0612D71A71A4FDB /* RiegelCore.xcframework */; };
+		E53431124DF90E5C875B45B9 /* AutoFillTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 624910E4A069E0CE278F84FC /* AutoFillTests.swift */; };
+		F6742FDB78E535E5CAF3892D /* AutoFillView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0B2B5538084D381F7D4E40 /* AutoFillView.swift */; };
+		FB929A00AC63054DB1903F69 /* BridgeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04FBE6070FCEF70AB0D58129 /* BridgeTests.swift */; };
+		FE4AB3439544ABB6CF24C70B /* UnlockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95824E7780160C3B2D0C921A /* UnlockView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3284380FA07567E81CE0ED63 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DF7ED37CADB734B9EAC4EBCE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BC59E5A25EC9E0AD5EBCC7F7;
+			remoteInfo = RiegelAutoFill;
+		};
+		623797431481C5DE3D5C9533 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DF7ED37CADB734B9EAC4EBCE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A0B1FA2CA3E06AED47969B1F;
+			remoteInfo = Riegel;
+		};
+		8BF3E7D1D7FF44204B3FC2B0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DF7ED37CADB734B9EAC4EBCE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A0B1FA2CA3E06AED47969B1F;
+			remoteInfo = Riegel;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		5DD44AAC8A5E46F14F1E92EE /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C9771344C0F27F7A1CA2668E /* RiegelAutoFill.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		04FBE6070FCEF70AB0D58129 /* BridgeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeTests.swift; sourceTree = "<group>"; };
+		0540E6E522481D658F602C40 /* InteropTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InteropTests.swift; sourceTree = "<group>"; };
+		07388F44FBA04C1E35C0337C /* VaultMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaultMenu.swift; sourceTree = "<group>"; };
+		0817D977DF337915944A34B0 /* RiegelTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = RiegelTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		11CB00FAA4994A85003E24F1 /* SetupTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupTests.swift; sourceTree = "<group>"; };
+		170F9D074924E671A05E0C5F /* QRScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRScanner.swift; sourceTree = "<group>"; };
+		1C0B2B5538084D381F7D4E40 /* AutoFillView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoFillView.swift; sourceTree = "<group>"; };
+		1C16C70E48216F6573D5FF59 /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
+		26B87C3A0E2A14F94D758453 /* Setup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Setup.swift; sourceTree = "<group>"; };
+		2E1463EE93D4EA2FA1614DEB /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		3634BB34D0612D71A71A4FDB /* RiegelCore.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = RiegelCore.xcframework; path = Generated/RiegelCore.xcframework; sourceTree = "<group>"; };
+		3780D9FD0FC5C85BED754E7F /* VaultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaultView.swift; sourceTree = "<group>"; };
+		43B35C962926338DC36BBD57 /* EntryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryDetailView.swift; sourceTree = "<group>"; };
+		47A8AD552B55F3AE48ADACED /* AutoFillModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoFillModel.swift; sourceTree = "<group>"; };
+		4A6F30025380DC5E43285F2C /* EntryEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryEditView.swift; sourceTree = "<group>"; };
+		52B1B79B7537137D640A9421 /* RiegelCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RiegelCore.swift; sourceTree = "<group>"; };
+		62099AA957A1260D80A33571 /* RiegelAutoFill.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = RiegelAutoFill.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		624910E4A069E0CE278F84FC /* AutoFillTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoFillTests.swift; sourceTree = "<group>"; };
+		64DAE0066FF5F09D13E366E1 /* ConnectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectView.swift; sourceTree = "<group>"; };
+		68D781757CE746972414B74E /* CredentialProviderViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialProviderViewController.swift; sourceTree = "<group>"; };
+		6AF69D4F5FF9079B69F6BED4 /* WalkthroughUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkthroughUITests.swift; sourceTree = "<group>"; };
+		776C4148E52B79F1879A17AE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7B06F8380FE3E5320ED9D268 /* FaceIDKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceIDKeys.swift; sourceTree = "<group>"; };
+		832A3C4ACABC5455DEC1CD3C /* AutoFillIdentities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoFillIdentities.swift; sourceTree = "<group>"; };
+		95824E7780160C3B2D0C921A /* UnlockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnlockView.swift; sourceTree = "<group>"; };
+		A1B40BD7325AD8AD9C35F842 /* RiegelUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = RiegelUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B3A6532C1113602E450F90B3 /* Shared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared.swift; sourceTree = "<group>"; };
+		B61A7684041B0B8CC63DB308 /* Riegel.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Riegel.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C433EE18CA5F72912C09E0E3 /* Support.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Support.swift; sourceTree = "<group>"; };
+		C4D3A81575F2F5576E2908AB /* RiegelApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RiegelApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		58A2B548B63D83774282D76D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DD0DC64CDB3F1E5B50236FD5 /* RiegelCore.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5BF2289B9D5C2D23DC7CB16C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				382BABDB0BB9D8BE5E431E6C /* RiegelCore.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0A365718929F13BFFCA59B33 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B61A7684041B0B8CC63DB308 /* Riegel.app */,
+				62099AA957A1260D80A33571 /* RiegelAutoFill.appex */,
+				0817D977DF337915944A34B0 /* RiegelTests.xctest */,
+				A1B40BD7325AD8AD9C35F842 /* RiegelUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		23982BB2E60B9CAD6C29BED9 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				2E1463EE93D4EA2FA1614DEB /* AppModel.swift */,
+				776C4148E52B79F1879A17AE /* Assets.xcassets */,
+				832A3C4ACABC5455DEC1CD3C /* AutoFillIdentities.swift */,
+				64DAE0066FF5F09D13E366E1 /* ConnectView.swift */,
+				43B35C962926338DC36BBD57 /* EntryDetailView.swift */,
+				4A6F30025380DC5E43285F2C /* EntryEditView.swift */,
+				7B06F8380FE3E5320ED9D268 /* FaceIDKeys.swift */,
+				170F9D074924E671A05E0C5F /* QRScanner.swift */,
+				C4D3A81575F2F5576E2908AB /* RiegelApp.swift */,
+				26B87C3A0E2A14F94D758453 /* Setup.swift */,
+				1C16C70E48216F6573D5FF59 /* SetupView.swift */,
+				B3A6532C1113602E450F90B3 /* Shared.swift */,
+				C433EE18CA5F72912C09E0E3 /* Support.swift */,
+				95824E7780160C3B2D0C921A /* UnlockView.swift */,
+				07388F44FBA04C1E35C0337C /* VaultMenu.swift */,
+				3780D9FD0FC5C85BED754E7F /* VaultView.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		608BCA91DF744E5299B37DC7 = {
+			isa = PBXGroup;
+			children = (
+				F625F012E9D205010EE23000 /* AutoFill */,
+				A8F8C69B22E5CC7917258661 /* Generated */,
+				23982BB2E60B9CAD6C29BED9 /* Sources */,
+				F8AB5671F6ACFEF7C41B4DFD /* Tests */,
+				B90115B3675744CDDC4FE311 /* UITests */,
+				C44831B0567FA6156C9A216A /* Frameworks */,
+				0A365718929F13BFFCA59B33 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A8F8C69B22E5CC7917258661 /* Generated */ = {
+			isa = PBXGroup;
+			children = (
+				52B1B79B7537137D640A9421 /* RiegelCore.swift */,
+			);
+			path = Generated;
+			sourceTree = "<group>";
+		};
+		B90115B3675744CDDC4FE311 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				6AF69D4F5FF9079B69F6BED4 /* WalkthroughUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		C44831B0567FA6156C9A216A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				3634BB34D0612D71A71A4FDB /* RiegelCore.xcframework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		F625F012E9D205010EE23000 /* AutoFill */ = {
+			isa = PBXGroup;
+			children = (
+				47A8AD552B55F3AE48ADACED /* AutoFillModel.swift */,
+				1C0B2B5538084D381F7D4E40 /* AutoFillView.swift */,
+				68D781757CE746972414B74E /* CredentialProviderViewController.swift */,
+			);
+			path = AutoFill;
+			sourceTree = "<group>";
+		};
+		F8AB5671F6ACFEF7C41B4DFD /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				624910E4A069E0CE278F84FC /* AutoFillTests.swift */,
+				04FBE6070FCEF70AB0D58129 /* BridgeTests.swift */,
+				0540E6E522481D658F602C40 /* InteropTests.swift */,
+				11CB00FAA4994A85003E24F1 /* SetupTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		44382BF6143DC76F7B9C65D1 /* RiegelUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5F3698626869A266635EADF0 /* Build configuration list for PBXNativeTarget "RiegelUITests" */;
+			buildPhases = (
+				F25D7CFF026C2B6232AD0920 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E0C28EBBC14B4760C86644F2 /* PBXTargetDependency */,
+			);
+			name = RiegelUITests;
+			packageProductDependencies = (
+			);
+			productName = RiegelUITests;
+			productReference = A1B40BD7325AD8AD9C35F842 /* RiegelUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		A0B1FA2CA3E06AED47969B1F /* Riegel */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6190FE52B20BCC7C8505BB22 /* Build configuration list for PBXNativeTarget "Riegel" */;
+			buildPhases = (
+				40F9D3608ECE4706B7B18EDA /* Sources */,
+				9A8F00EF40C04C44FBCBABEB /* Resources */,
+				5BF2289B9D5C2D23DC7CB16C /* Frameworks */,
+				5DD44AAC8A5E46F14F1E92EE /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1A72B1601962017D40D20DA4 /* PBXTargetDependency */,
+			);
+			name = Riegel;
+			packageProductDependencies = (
+			);
+			productName = Riegel;
+			productReference = B61A7684041B0B8CC63DB308 /* Riegel.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BC59E5A25EC9E0AD5EBCC7F7 /* RiegelAutoFill */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 60413A5B2718ABCB8D27A22B /* Build configuration list for PBXNativeTarget "RiegelAutoFill" */;
+			buildPhases = (
+				0823875D88E965C7EC647772 /* Sources */,
+				58A2B548B63D83774282D76D /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RiegelAutoFill;
+			packageProductDependencies = (
+			);
+			productName = RiegelAutoFill;
+			productReference = 62099AA957A1260D80A33571 /* RiegelAutoFill.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		E7F02E1A0D0BE4D8D59BE823 /* RiegelTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3034E63A90671727FEB47276 /* Build configuration list for PBXNativeTarget "RiegelTests" */;
+			buildPhases = (
+				859725261C6933A958C636FC /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3230BFCF1952780BF2F0F23B /* PBXTargetDependency */,
+			);
+			name = RiegelTests;
+			packageProductDependencies = (
+			);
+			productName = RiegelTests;
+			productReference = 0817D977DF337915944A34B0 /* RiegelTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DF7ED37CADB734B9EAC4EBCE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					44382BF6143DC76F7B9C65D1 = {
+						DevelopmentTeam = BGST57SQUV;
+						ProvisioningStyle = Automatic;
+						TestTargetID = A0B1FA2CA3E06AED47969B1F;
+					};
+					A0B1FA2CA3E06AED47969B1F = {
+						DevelopmentTeam = BGST57SQUV;
+						ProvisioningStyle = Automatic;
+					};
+					BC59E5A25EC9E0AD5EBCC7F7 = {
+						DevelopmentTeam = BGST57SQUV;
+						ProvisioningStyle = Automatic;
+					};
+					E7F02E1A0D0BE4D8D59BE823 = {
+						DevelopmentTeam = BGST57SQUV;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = B10499681B8187BB0C6CF8F8 /* Build configuration list for PBXProject "Riegel" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 608BCA91DF744E5299B37DC7;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 0A365718929F13BFFCA59B33 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A0B1FA2CA3E06AED47969B1F /* Riegel */,
+				BC59E5A25EC9E0AD5EBCC7F7 /* RiegelAutoFill */,
+				E7F02E1A0D0BE4D8D59BE823 /* RiegelTests */,
+				44382BF6143DC76F7B9C65D1 /* RiegelUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9A8F00EF40C04C44FBCBABEB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CADF747DE5C4637D27B29214 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0823875D88E965C7EC647772 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				54D41E34A0493C9C30773212 /* AutoFillIdentities.swift in Sources */,
+				7F30B5FA4464B7EA93D17CE3 /* AutoFillModel.swift in Sources */,
+				F6742FDB78E535E5CAF3892D /* AutoFillView.swift in Sources */,
+				29162D6396259CC27A4D20CC /* CredentialProviderViewController.swift in Sources */,
+				57641BFC16B38F1902F0D98E /* FaceIDKeys.swift in Sources */,
+				93C9D18D6D31E9344617FC6C /* RiegelCore.swift in Sources */,
+				21E6258F6C6B5A9CCC058C11 /* Shared.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		40F9D3608ECE4706B7B18EDA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DBEDE22912E38C98F35DCC8F /* AppModel.swift in Sources */,
+				CC6D491FFC47CC8813486C53 /* AutoFillIdentities.swift in Sources */,
+				D38BDD6E6B0A8269205927AD /* ConnectView.swift in Sources */,
+				844A0AF8062D16C7FB020E71 /* EntryDetailView.swift in Sources */,
+				CFB21FA69DD0DAC11A368CA9 /* EntryEditView.swift in Sources */,
+				C886A89F3007E41D946F78DD /* FaceIDKeys.swift in Sources */,
+				9BC9DEF3D7EACEC12A662E5C /* QRScanner.swift in Sources */,
+				C0A803E752865C981D9288BA /* RiegelApp.swift in Sources */,
+				511FC1C48DC3CB62BF3769CA /* RiegelCore.swift in Sources */,
+				ACF719679FC2009E42DC386C /* Setup.swift in Sources */,
+				9D6CF347B2C20A3E36D90805 /* SetupView.swift in Sources */,
+				5FB73C210A24BD99A17443D6 /* Shared.swift in Sources */,
+				66C6DF7E674A19B6008FA145 /* Support.swift in Sources */,
+				FE4AB3439544ABB6CF24C70B /* UnlockView.swift in Sources */,
+				45AFAADF29F8F9D5284B743A /* VaultMenu.swift in Sources */,
+				8FC7341045A4545EB433A181 /* VaultView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		859725261C6933A958C636FC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E53431124DF90E5C875B45B9 /* AutoFillTests.swift in Sources */,
+				FB929A00AC63054DB1903F69 /* BridgeTests.swift in Sources */,
+				82574C150528441232280F03 /* InteropTests.swift in Sources */,
+				B11038BC73F409CEFB0F7920 /* SetupTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F25D7CFF026C2B6232AD0920 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9F7BB00076EE9936098F0CC0 /* WalkthroughUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1A72B1601962017D40D20DA4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BC59E5A25EC9E0AD5EBCC7F7 /* RiegelAutoFill */;
+			targetProxy = 3284380FA07567E81CE0ED63 /* PBXContainerItemProxy */;
+		};
+		3230BFCF1952780BF2F0F23B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A0B1FA2CA3E06AED47969B1F /* Riegel */;
+			targetProxy = 8BF3E7D1D7FF44204B3FC2B0 /* PBXContainerItemProxy */;
+		};
+		E0C28EBBC14B4760C86644F2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A0B1FA2CA3E06AED47969B1F /* Riegel */;
+			targetProxy = 623797431481C5DE3D5C9533 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		277B87DD20998ED0FD0AA5EC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = AutoFill/RiegelAutoFill.entitlements;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Generated\"",
+				);
+				INFOPLIST_FILE = AutoFill/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.oxidt.riegel.ios.autofill;
+				PRODUCT_NAME = RiegelAutoFill;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		58115468618EEF993DAC52E5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.oxidt.riegel.ios.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Riegel.app/Riegel";
+			};
+			name = Debug;
+		};
+		62027E58AAAC2F6883194F68 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.oxidt.riegel.ios.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Riegel;
+			};
+			name = Release;
+		};
+		7B62B380439E45BA8EFC46C7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = AutoFill/RiegelAutoFill.entitlements;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Generated\"",
+				);
+				INFOPLIST_FILE = AutoFill/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.oxidt.riegel.ios.autofill;
+				PRODUCT_NAME = RiegelAutoFill;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		805BF717676D432CF068DE5C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Riegel.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Generated\"",
+				);
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.oxidt.riegel.ios;
+				PRODUCT_NAME = Riegel;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		95AA73D5B589D8BBCB8E9E84 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = BGST57SQUV;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					Security,
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		98BDD8B017CD9D2B0B9C0708 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = BGST57SQUV;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					Security,
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		AADFD07DCA8C458E98CEB94A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Riegel.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Generated\"",
+				);
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.oxidt.riegel.ios;
+				PRODUCT_NAME = Riegel;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B0DF327B8D8DDFC514C04139 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.oxidt.riegel.ios.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Riegel.app/Riegel";
+			};
+			name = Release;
+		};
+		ECF82D7ACD181D392C1E001A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.oxidt.riegel.ios.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Riegel;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3034E63A90671727FEB47276 /* Build configuration list for PBXNativeTarget "RiegelTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				58115468618EEF993DAC52E5 /* Debug */,
+				B0DF327B8D8DDFC514C04139 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5F3698626869A266635EADF0 /* Build configuration list for PBXNativeTarget "RiegelUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ECF82D7ACD181D392C1E001A /* Debug */,
+				62027E58AAAC2F6883194F68 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		60413A5B2718ABCB8D27A22B /* Build configuration list for PBXNativeTarget "RiegelAutoFill" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7B62B380439E45BA8EFC46C7 /* Debug */,
+				277B87DD20998ED0FD0AA5EC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6190FE52B20BCC7C8505BB22 /* Build configuration list for PBXNativeTarget "Riegel" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				805BF717676D432CF068DE5C /* Debug */,
+				AADFD07DCA8C458E98CEB94A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B10499681B8187BB0C6CF8F8 /* Build configuration list for PBXProject "Riegel" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				95AA73D5B589D8BBCB8E9E84 /* Debug */,
+				98BDD8B017CD9D2B0B9C0708 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = DF7ED37CADB734B9EAC4EBCE /* Project object */;
+}

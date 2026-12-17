@@ -1,0 +1,8 @@
+{
+  "name": "riegel-webauthn-check",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@simplewebauthn/server": "^14.1.0"
+  }
+}

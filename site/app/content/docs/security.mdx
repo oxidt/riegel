@@ -1,0 +1,43 @@
+---
+title: "Security model"
+description: "Auditable cryptography at rest, in sync, in the browser, and in memory — plus documented accepted limits."
+---
+
+The [sync protocol](https://github.com/oxidt/riegel/blob/main/docs/sync-protocol.md) describes the threats Riegel handles and the tests that cover them. For private reporting and independent audit status, see the [security policy](https://github.com/oxidt/riegel/blob/main/SECURITY.md).
+
+## At rest
+
+- **Local vault key:** A random 256-bit key per device encrypts the local vault file with AES-256-GCM and a versioned AAD label (`riegel:v4:payload`), stopping mislabelled file swaps.
+- **Master password:** Wraps the local key using Argon2id (64 MiB memory cost).
+- **Biometrics:**
+  - **macOS:** The local key is stored in the Data Protection Keychain with `biometryCurrentSet` and `WhenPasscodeSetThisDeviceOnly` (or `biometryCurrentSet` / device password when `--allow-password` is explicitly enabled). Re-enrolling a fingerprint invalidates the item automatically. Unsigned builds cannot access it.
+  - **iOS:** Stored in the iOS Keychain inside the App Group (`group.com.oxidt.riegel`), `ThisDeviceOnly`, bound to the current Face ID enrollment.
+  - **Windows:** A hardware-backed Windows Hello key signs a fixed challenge; SHA-256 of the deterministic RSA signature seals the local key. Software-only keys are refused.
+
+## In sync
+
+- **Per-device keys:** Each device generates a P-256 key pair (`hpke-p256-sha256-aes256gcm`). Shared sync keys are wrapped per device using RFC 9180 HPKE (base mode, DHKEM-P256, HKDF-SHA256, AES-256-GCM).
+- **Epoch proofs:** Every new sync key generation carries HMAC-SHA256 proofs chained from prior keys, so a removed device cannot forge a new key generation or re-add itself.
+- **Immutable device entries:** Once a device knows another device's id, its public key and metadata cannot be altered. `removed_at` only transitions from unset to set.
+- **Padding:** Remote ciphertexts are padded to multiples of 4 KiB (with no compression) to limit size leakage.
+- **Non-destructive failures:** A hostile or damaged bucket (rollback, garbage, deletion) causes a visible error and never overwrites local data.
+
+## In the browser
+
+- **Signed-caller verification (macOS):** The native messaging host checks the parent process's code signature (`SecCode`) against known browser team IDs (Chrome, Brave, Edge) before offering Touch ID, blocking local deputy abuse. Off macOS, the native host refuses callers until caller verification is available.
+- **Origin & scheme checks:** Credentials match on scheme, host, and port; HTTPS logins are never offered on HTTP. The host re-checks the entry against the browser-reported page origin on every release.
+- **In-page UI isolation:** The autofill menu runs inside an extension-owned iframe that only accepts clicks while actually visible; page scripts cannot request credentials.
+- **Passkeys** use the first supported algorithm the site offers (ES256 or ML-DSA-44/65/87). Riegel defaults to ES256 when the site supplies no list. Attestation is `"none"`. The host checks the relying party ID against the page origin and rejects public suffixes. Creating or using a passkey requires fresh verification even while the browser is unlocked.
+
+## In memory
+
+- Keys are zeroed on drop.
+- The desktop app and each browser host lock independently after five idle minutes. **Lock Riegel** locks the desktop and all connected browsers on the same Mac profile. The iPhone app locks after one minute in the background.
+- Values copied with `riegel get --copy` or from the apps clear from the clipboard after 30 seconds.
+
+## Accepted limits
+
+- **Removed device with old bucket credentials:** Until you rotate the S3 access key at your provider, a removed device can still disrupt sync (delete/corrupt the object) or deceive a stale device that has not yet seen its removal. Once that stale device accepts the new epoch, anything forged by the removed device is dropped.
+- **Local user-level malware:** Riegel protects your vault at rest and puts you in the loop for agent commands (`riegel run`), but it cannot defend against malicious code already running as your OS user with full access to your files and processes.
+- **Browser extensions** use a development ID for unpacked builds and the Chrome Web Store ID for distribution. Only load unpacked extensions you trust.
+- **Passkey limits** include top-frame access only, no conditional mediation autofill and no WebAuthn extensions (`prf`, `largeBlob`).

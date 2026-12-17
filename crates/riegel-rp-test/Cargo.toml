@@ -1,0 +1,16 @@
+[package]
+name = "riegel-rp-test"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+publish = false
+
+# Tests only: passkeys made by riegel-core against the owner's own WebAuthn
+# relying party (oxidt-auth). Nothing depends on this crate.
+
+[dev-dependencies]
+base64 = "0.22"
+oxidt-auth = { git = "https://github.com/oxidt/oxidt-kit.git", tag = "oxidt-auth-v0.21.1", features = ["passkey-rp"] }
+riegel-core = { path = "../riegel-core" }
+serde_json = "1.0.154"
+sha2 = "0.11"

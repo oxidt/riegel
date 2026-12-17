@@ -1,0 +1,10 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+license = "MIT"
+
+# Argon2 is unusably slow unoptimized; keep debug unlocks fast.
+[profile.dev.package.argon2]
+opt-level = 3

@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      /* oxidt palette: ink on paper, inverted in dark; colour only for errors. */
+      :root { color-scheme: light dark; --bg: #fff; --text: #0a0a0a; --muted: #737373; --border: #e5e5e5;
+        --hover: #f2f2f2; --primary: #0a0a0a; --primary-text: #fff; --error: #c03d37; --accent: #c2410c; }
+      @media (prefers-color-scheme: dark) { :root { --bg: #171717; --text: #fafafa; --muted: #a3a3a3;
+        --border: #2e2e2e; --hover: #262626; --primary: #fafafa; --primary-text: #0a0a0a; --error: #e5605a; } }
+      body { font: 13px/1.4 Geist, -apple-system, "Segoe UI", system-ui, sans-serif; width: 280px; margin: 0;
+        padding: 12px; background: var(--bg); color: var(--text); }
+      header { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 8px; }
+      header small { font-weight: 400; color: var(--muted); }
+      button, input { font: inherit; width: 100%; box-sizing: border-box; padding: 8px; border-radius: 6px; }
+      input { border: 1px solid var(--border); background: var(--bg); color: inherit; margin-bottom: 6px; outline: none; }
+      input:focus { border-color: var(--accent); }
+      button { border: 1px solid var(--border); background: transparent; color: inherit; cursor: pointer; text-align: left; }
+      button:hover { background: var(--hover); }
+      button.primary { background: var(--primary); color: var(--primary-text); border-color: var(--primary); text-align: center; }
+      button.primary:hover { opacity: .86; }
+      form button { text-align: center; }
+      button.link { width: auto; padding: 0; border: none; color: var(--muted); }
+      button.link:hover { background: none; color: var(--text); }
+      ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+      li { display: flex; gap: 6px; }
+      li button { display: flex; align-items: center; gap: 10px; }
+      li button.otp { flex: none; width: auto; color: var(--muted); font-size: 12px; }
+      li button div { display: grid; min-width: 0; }
+      .av { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px;
+            background: var(--hover); font-style: normal; font-weight: 600; font-size: 13px; }
+      li span, .hint, .or { color: var(--muted); }
+      .or { text-align: center; margin: 8px 0; }
+      .site { overflow-wrap: anywhere; color: var(--muted); }
+      .actions { display: flex; gap: 6px; }
+      label { display: grid; gap: 4px; margin-top: 6px; }
+      li button:first-child { min-width: 0; }
+      li span, li strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+      ul { margin-bottom: 10px; }
+      .error { color: var(--error); }
+    </style>
+  </head>
+  <body>
+    <main id="app"></main>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
