@@ -18,7 +18,7 @@ just build        # release binary + hashed asset bundle
 
 - `app-core/` (`riegel-site-core`): `site.toml` parsing and URL validation, no rendering dependencies.
 - `app/site.toml`: branding, hero copy, links, and homepage feature cards.
-- `app/content/docs/`: Markdown docs (`_nav.json` + `.mdx` pages covering setup, CLI, `riegel run`, Mac/browser, iPhone, S3 sync, history, security, Riegel & Enveil, and the upcoming `feat/relay` preview).
+- `app/content/docs/`: Markdown docs (`_nav.json` + `.mdx` pages covering setup, CLI, `riegel run`, Mac/browser, iPhone, S3 sync, history, security, and Riegel & Enveil).
 - `app/content/blog/`: Changelog posts (`_blog.json` + `.mdx` entries) and RSS feed (`/rss.xml`).
 - `app/src/`: Topcoat router, homepage, docs, changelog, and machine-readable routes (`/health`, `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/rss.xml`).
 - `app/assets/`: Stylesheet, fonts, brand icons, and desktop/iPhone screenshots.

@@ -28,12 +28,6 @@
         "security",
         "enveil"
       ]
-    },
-    {
-      "group": "Coming soon",
-      "pages": [
-        "relay"
-      ]
     }
   ]
 }

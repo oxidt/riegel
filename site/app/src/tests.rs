@@ -36,12 +36,12 @@ async fn feeds_use_the_configured_origin_and_hide_unpublished_posts() {
         (status, content_type.as_str()),
         (200, "application/rss+xml; charset=utf-8")
     );
-    assert!(rss.contains("<link>https://example.test/blog/iphone-approvals-preview</link>"));
-    assert!(rss.contains("<pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>"));
+    assert!(rss.contains("<link>https://example.test/blog/all-vaults-and-agent-runs</link>"));
+    assert!(rss.contains("<pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>"));
 
     let (_, _, sitemap) = get("/sitemap.xml").await;
     assert!(sitemap.contains("<loc>https://example.test/docs/getting-started</loc>"));
-    assert!(sitemap.contains("<loc>https://example.test/docs/relay</loc>"));
+    assert!(sitemap.contains("<loc>https://example.test/docs/sync</loc>"));
     assert!(!sitemap.contains("/pricing"));
     for path in ["/legal-notice", "/privacy-policy"] {
         assert!(sitemap.contains(&format!("<loc>https://example.test{path}</loc>")));

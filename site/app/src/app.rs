@@ -639,67 +639,15 @@ pub async fn page(cx: &Cx) -> Result<impl View> {
                     </div>
                 </div>
             </section>
-            <section class="section wrap" id="relay">
-                <div class="two-col">
-                    <div class="phone-card">
-                        <div class="phone">
-                            <p class="phone-app">
-                                <img src=(ICON) alt="" width="18" height="18">
-                                "Riegel · now"
-                            </p>
-                            <p class="phone-title">"Approval request from Mac mini"</p>
-                            <p class="phone-body">
-                                "Mac mini wants \"Stripe key\" password as STRIPE_KEY from the vault \"Personal\" for \"/opt/homebrew/bin/bun run deploy\" in \"/Users/…/shop\" for 10 minutes."
-                            </p>
-                            <div class="phone-actions">
-                                <span>"Deny"</span>
-                                <span class="approve">"Approve with Face ID"</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <p class="pill soon">
-                            <span class="status-dot"></span>
-                            "Coming soon · in development"
-                        </p>
-                        <h2>"Approve on your iPhone. Sync the moment you save."</h2>
-                        <p class="lede">
-                            "A small, self-hostable relay lets riegel run ask your iPhone when your Mac's vault is locked, and tells your other devices the moment a vault changes."
-                        </p>
-                        <ul class="checks">
-                            <li>
-                                <strong>"Your phone writes the sentence. "</strong>
-                                "The request travels as structured fields. The iPhone rebuilds what you approve with the same rules as the Mac."
-                            </li>
-                            <li>
-                                <strong>"The relay can't read anything. "</strong>
-                                "Requests are encrypted to your phone and signed by your Mac. The relay never holds a vault key, and unknown senders never cause a notification."
-                            </li>
-                            <li>
-                                <strong>"Instant sync. "</strong>
-                                "Open devices get a \"vault changed\" signal and sync at once. Your S3 bucket stays the only place vault data lives."
-                            </li>
-                        </ul>
-                        <a
-                            class="text-link"
-                            (link_attrs(cx, "/docs/relay", prefetch_mode(cx)))
-                        >
-                            "Read the relay preview →"
-                        </a>
-                    </div>
-                </div>
-            </section>
             <section class="band" id="split">
                 <div class="wrap">
                     <div class="section-heading">
-                        <p class="eyebrow">
-                            "ARCHITECTURE · TWO VAULTS, ZERO COMPROMISE"
-                        </p>
+                        <p class="eyebrow">"AGENT ACCESS"</p>
                         <h2>
-                            "Riegel for your logins & ops. Enveil for your apps & Kubernetes."
+                            "Use Riegel when you’re there. Use Enveil for automation."
                         </h2>
                         <p class="lede wide">
-                            "Personal credentials and production app secrets have opposite trust models. Keeping them apart gives each side the security boundary it needs, and removes circular break-glass dependencies."
+                            "Approve an agent’s request on your Mac. For unattended jobs, give each agent its own scoped identity in Enveil."
                         </p>
                     </div>
                     <div class="vaults">

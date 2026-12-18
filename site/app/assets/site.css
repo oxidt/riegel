@@ -137,7 +137,6 @@ h3{font-size:18px;line-height:1.4;font-weight:600;letter-spacing:-.3px}
 /* Riegel home page sections */
 .brand-icon{border-radius:7px;border:1px solid var(--line)}
 .muted-line{display:block;color:var(--muted)}
-.pill.soon{margin-bottom:18px;font-weight:500;color:var(--ink)}
 .actions.left{justify-content:flex-start}
 .lede.wide{max-width:700px}
 .center{text-align:center;margin-top:28px}
@@ -175,16 +174,6 @@ h3{font-size:18px;line-height:1.4;font-weight:600;letter-spacing:-.3px}
 .steps strong{color:var(--ink);font-weight:600;font-size:15px}
 .steps code{font-family:var(--mono);font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:6px 10px;color:var(--ink);overflow-x:auto}
 
-.phone-card{display:flex;justify-content:center}
-.phone{width:min(360px,100%);background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
-.phone-app{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:14px}
-.phone-app img{border-radius:4px;border:1px solid var(--line)}
-.phone-title{font-weight:600;font-size:15px;margin-bottom:8px}
-.phone-body{font-size:13px;line-height:1.65;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:var(--mono);margin-bottom:16px}
-.phone-actions{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;font-size:13px;font-weight:500;text-align:center}
-.phone-actions span{padding:9px 12px;border-radius:9px;border:1px solid var(--line);color:var(--muted)}
-.phone-actions .approve{background:var(--ink);color:#fff;border-color:var(--ink)}
-
 .vaults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .vault{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;display:flex;flex-direction:column}
 .vault.primary{border:2px solid var(--ink);box-shadow:var(--shadow)}
@@ -212,7 +201,7 @@ h3{font-size:18px;line-height:1.4;font-weight:600;letter-spacing:-.3px}
 html{scroll-padding-top:104px}.brand{font-size:16px}.brand img{width:24px;height:24px}
 .hero{padding-block:36px 24px}.pill{font-size:12px;margin-bottom:20px}.hero-copy h1{font-size:clamp(30px,9vw,48px);margin-bottom:14px}.lede{font-size:16px}.hero .actions{margin-top:22px;gap:10px}.hero .button{padding:10px 14px;font-size:14px}.showcase{margin-top:28px}
 .switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;margin-bottom:16px}.switch button,.switch.small button{padding:9px 3px;font-size:13px}
-.command,.sheet,.phone-body{overflow-wrap:anywhere}.code pre{white-space:pre-wrap;overflow-wrap:anywhere}.shot-phone{margin-inline:auto}.legal{overflow-wrap:anywhere}
+.command,.sheet{overflow-wrap:anywhere}.code pre{white-space:pre-wrap;overflow-wrap:anywhere}.shot-phone{margin-inline:auto}.legal{overflow-wrap:anywhere}
 .window-body{grid-template-columns:1fr;height:auto;max-height:440px}.window-side{display:none}.window-main{padding:20px}.url{font-size:11px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .section,.band{padding-block:64px}.section-heading.split{flex-direction:column;align-items:start}.features,.features.four{grid-template-columns:1fr}
 .terminal-body{padding:18px}.vault{padding:22px}.card{padding:22px}

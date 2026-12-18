@@ -425,18 +425,18 @@ mod tests {
     #[test]
     fn content_loads_docs_and_posts() {
         let content = Content::load(date(2026, 11, 22)).unwrap();
-        assert!(content.docs.len() >= 10);
+        assert!(content.docs.len() >= 9);
         assert!(!content.posts.is_empty());
         assert!(content.doc("getting-started").is_some());
-        assert!(content.doc("relay").is_some());
-        assert!(content.post("iphone-approvals-preview").is_some());
+        assert!(content.doc("agents").is_some());
+        assert!(content.post("all-vaults-and-agent-runs").is_some());
     }
 
     #[test]
     fn markdown_gets_anchors_highlighting_and_components() {
         let content = Content::load(date(2026, 11, 22)).unwrap();
-        let relay = content.doc("relay").unwrap();
-        assert!(relay.html.contains("<aside class=\"callout\">"));
+        let agents = content.doc("agents").unwrap();
+        assert!(agents.html.contains("<aside class=\"callout\">"));
         let start = content.doc("getting-started").unwrap();
         assert!(start.html.contains("class=\"copy\""));
         assert!(!start.toc.is_empty());

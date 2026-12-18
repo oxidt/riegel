@@ -193,4 +193,4 @@ Every other command that unlocks (e.g. `riegel get`) shows the same window with 
 and still falls back to the master password.
 
 Not yet: approving on an Apple Watch. A Magic Keyboard with Touch ID works without changes (it is
-Touch ID). Approving on the iPhone with Face ID is planned.
+Touch ID).
